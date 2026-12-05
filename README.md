@@ -221,7 +221,7 @@ fetch('https://vedicscriptures.github.io/chapter/1')
 
 Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch builds the Jekyll site with the latest dataset from `main` and deploys it to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Bhagavad Gita API → Run workflow** on the website's `main` branch to publish it immediately.
 
-To generate the API locally with the two repositories checked out side by side, run this command from the website repository. The Python script writes the same `index.json` routes served by Pages.
+To generate the API locally with the two repositories checked out side by side, run this command from the website repository. The Python script writes the `index.json` routes and generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the dataset's verse counts.
 
 ```sh
 python3 _scripts/build_api.py ../bhagavad-gita _site

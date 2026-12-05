@@ -49,11 +49,19 @@ def build_api(source, output):
         if verses[number].keys() != set(range(1, count + 2)):
             raise ValueError(f"Chapter {number} must contain verses 1 through {count + 1}")
 
-    write_index(output / "chapters", [chapters[n] for n in sorted(chapters)])
+    ordered_chapters = [chapters[n] for n in sorted(chapters)]
+    write_index(output / "chapters", ordered_chapters)
+    counts = [chapter["verses_count"] for chapter in ordered_chapters]
+    template = Path(__file__).with_name("slok_redirect.html").read_text(encoding="utf-8")
+    redirect = template.replace("{{ verse_counts }}", json.dumps(counts))
+    slok_root = output / "slok"
     for number, chapter in chapters.items():
         write_index(output / "chapter" / str(number), chapter)
+        chapter_dir = slok_root / str(number)
         for verse, slok in verses[number].items():
-            write_index(output / "slok" / str(number) / str(verse), slok)
+            write_index(chapter_dir / str(verse), slok)
+        (chapter_dir / "index.html").write_text(redirect, encoding="utf-8")
+    (slok_root / "index.html").write_text(redirect, encoding="utf-8")
 
     print(f"Generated {len(chapters)} chapters and {sum(map(len, verses.values()))} slok records")
 

@@ -1,0 +1,9 @@
+<script>
+    const verseCounts = {{ verse_counts }};
+    const chapterInPath = location.pathname.match(/\/slok\/(\d+)(?:\/|$)/);
+    const chapter = chapterInPath
+        ? Number(chapterInPath[1])
+        : Math.floor(Math.random() * verseCounts.length) + 1;
+    const verse = Math.floor(Math.random() * verseCounts[chapter - 1]) + 1;
+    location.assign(chapterInPath ? `${verse}/` : `${chapter}/${verse}/`);
+</script>
