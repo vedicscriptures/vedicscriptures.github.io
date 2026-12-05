@@ -1,0 +1,70 @@
+name: Build and deploy the Bhagavad Gita API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the website
+        uses: actions/checkout@v6
+        with:
+          path: website
+          persist-credentials: false
+
+      - name: Check out the Bhagavad Gita dataset
+        uses: actions/checkout@v6
+        with:
+          repository: vedicscriptures/bhagavad-gita
+          ref: main
+          path: dataset
+          persist-credentials: false
+
+      - name: Generate API endpoints
+        run: python3 website/_scripts/build_api.py dataset website
+
+      - name: Build the website with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: website
+          destination: _site
+
+      - name: Verify published files
+        run: |
+          test -s _site/index.html
+          test -s _site/404.html
+          for route in chapters chapter slok; do
+            diff -qr "website/$route" "_site/$route"
+          done
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

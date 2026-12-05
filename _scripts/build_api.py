@@ -1,0 +1,66 @@
+"""Build the static API from a checkout of vedicscriptures/bhagavad-gita."""
+
+import argparse
+import json
+from pathlib import Path
+
+
+def read_record(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        raise ValueError(f"{path}: {error}") from error
+
+
+def write_index(directory, data):
+    directory.mkdir(parents=True, exist_ok=True)
+    with (directory / "index.json").open("w", encoding="utf-8") as output:
+        json.dump(data, output, ensure_ascii=False, indent=4)
+        output.write("\n")
+
+
+def build_api(source, output):
+    chapters = {}
+    for path in (source / "chapter").glob("*.json"):
+        chapter = read_record(path)
+        number = chapter["chapter_number"]
+        if type(number) is not int or path.name != f"bhagavadgita_chapter_{number}.json":
+            raise ValueError(f"Invalid chapter number in {path}")
+        chapters[number] = chapter
+
+    if set(chapters) != set(range(1, 19)):
+        raise ValueError("Expected chapters 1 through 18")
+
+    verses = {number: {} for number in chapters}
+    for path in (source / "slok").glob("*.json"):
+        slok = read_record(path)
+        number, verse = slok["chapter"], slok["verse"]
+        if type(number) is not int or number not in chapters or type(verse) is not int:
+            raise ValueError(f"Invalid chapter or verse number in {path}")
+        if path.name != f"bhagavadgita_chapter_{number}_slok_{verse}.json":
+            raise ValueError(f"Filename does not match the verse in {path}")
+        verses[number][verse] = slok
+
+    for number, chapter in chapters.items():
+        # Each chapter has a closing colophon at verses_count + 1.
+        count = chapter["verses_count"]
+        if type(count) is not int or count < 1:
+            raise ValueError(f"Invalid verses_count for chapter {number}")
+        if verses[number].keys() != set(range(1, count + 2)):
+            raise ValueError(f"Chapter {number} must contain verses 1 through {count + 1}")
+
+    write_index(output / "chapters", [chapters[n] for n in sorted(chapters)])
+    for number, chapter in chapters.items():
+        write_index(output / "chapter" / str(number), chapter)
+        for verse, slok in verses[number].items():
+            write_index(output / "slok" / str(number) / str(verse), slok)
+
+    print(f"Generated {len(chapters)} chapters and {sum(map(len, verses.values()))} slok records")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="Path to the bhagavad-gita checkout")
+    parser.add_argument("output", type=Path, help="Directory for the generated API routes")
+    args = parser.parse_args()
+    build_api(args.source, args.output)
