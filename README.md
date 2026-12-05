@@ -223,11 +223,22 @@ fetch('https://vedicscriptures.github.io/chapter/1')
 
 The Upanishads texts and edition-specific licenses are maintained in [vedicscriptures/upanishads](https://github.com/vedicscriptures/upanishads).
 
+## Rigveda API
+
+The [Rigveda dataset](https://github.com/vedicscriptures/rigveda#source-and-license) contains the accented Devanagari transcription from Sanskrit Wikisource under CC BY-SA 4.0. Addresses use the mandala, sukta and mantra numbers in that edition. Each URL also accepts an explicit `index.json`.
+
+| GET endpoint | Response |
+| --- | --- |
+| [/rigveda/](https://vedicscriptures.github.io/rigveda/) | Sources, edition totals and mandala index |
+| [/rigveda/1/](https://vedicscriptures.github.io/rigveda/1/) | Sukta index for mandala 1 with mantra counts |
+| [/rigveda/1/1/](https://vedicscriptures.github.io/rigveda/1/1/) | Sukta 1 with its full ordered text and source |
+| [/rigveda/1/1/1/](https://vedicscriptures.github.io/rigveda/1/1/1/) | A single Sanskrit mantra with its source and license |
+
 ## Building and publishing
 
-Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch combines the HTML, CSS and JavaScript in `public/` with the latest Gita and Upanishads datasets from their respective `main` branches and deploys the result to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Vedic Scriptures APIs → Run workflow** on the website's `main` branch to publish it immediately.
+Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch combines the HTML, CSS and JavaScript in `public/` with the latest Gita, Upanishads and Rigveda datasets from their respective `main` branches and deploys the result to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Vedic Scriptures APIs → Run workflow** on the website's `main` branch to publish it immediately.
 
-With the website, `bhagavad-gita` and `upanishads` repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the Gita dataset’s verse counts.
+With the website, `bhagavad-gita`, `upanishads` and `rigveda` repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the Gita dataset’s verse counts.
 
 ```sh
 python3 scripts/build_site.py ../bhagavad-gita
