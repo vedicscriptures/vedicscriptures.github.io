@@ -1,4 +1,5 @@
 /_site/
+/_scripts/__pycache__/
 /chapter/*/index.json
 /chapters/index.json
 /slok/*/*/index.json

@@ -1,7 +1,3 @@
----
-description: A static JSON API for the Shrimad Bhagavad Gita, hosted on GitHub Pages.
----
-
 <div align="center"><h1>Bhagavad Gita API</h1></div>
 <p align="center"><img alt="Bhagavad Gita API" src="https://repository-images.githubusercontent.com/314205765/0bb18d80-2b22-11eb-8f6f-ccf20c0c2679" width="400vw"/></p>
 
@@ -219,12 +215,13 @@ fetch('https://vedicscriptures.github.io/chapter/1')
 
 ## Building and publishing
 
-Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch builds the Jekyll site with the latest dataset from `main` and deploys it to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Bhagavad Gita API → Run workflow** on the website's `main` branch to publish it immediately.
+Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch combines the HTML, CSS and JavaScript in `public/` with the latest dataset from `main` and deploys the result to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Bhagavad Gita API → Run workflow** on the website's `main` branch to publish it immediately.
 
-To generate the API locally with the two repositories checked out side by side, run this command from the website repository. The Python script writes the `index.json` routes and generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the dataset's verse counts.
+With both repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the dataset’s verse counts.
 
 ```sh
-python3 _scripts/build_api.py ../bhagavad-gita _site
+python3 _scripts/build_site.py ../bhagavad-gita
+python3 _scripts/preview.py
 ```
 
 The workflow requires **Settings → Pages → Build and deployment → Source** to be set to **GitHub Actions**.

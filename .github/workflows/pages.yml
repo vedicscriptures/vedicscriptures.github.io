@@ -32,27 +32,22 @@ jobs:
           path: dataset
           persist-credentials: false
 
-      - name: Generate API endpoints
-        run: python3 website/_scripts/build_api.py dataset website
-
-      - name: Build the website with Jekyll
-        uses: actions/jekyll-build-pages@v1
-        with:
-          source: website
-          destination: _site
+      - name: Assemble the static website and API
+        run: python3 website/_scripts/build_site.py dataset
 
       - name: Verify published files
+        working-directory: website/_site
         run: |
-          test -s _site/index.html
-          test -s _site/404.html
-          for route in chapters chapter slok; do
-            diff -qr "website/$route" "_site/$route"
+          for file in index.html 404.html search.html data.json privacy-policy.html terms-and-conditions.html \
+                      assets/site.css assets/playground.js assets/images/kurukshetra.webp \
+                      chapters/index.json chapter/1/index.json slok/index.html slok/1/1/index.json; do
+            test -s "$file"
           done
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: website/_site
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

@@ -1,0 +1,57 @@
+"""Assemble the HTML site and the static API into _site for GitHub Pages."""
+
+import argparse
+import json
+import shutil
+from html.parser import HTMLParser
+from pathlib import Path
+
+from build_api import build_api
+
+
+class SearchText(HTMLParser):
+    """Extract searchable text from the main content of a documentation page."""
+
+    def __init__(self):
+        super().__init__()
+        self.in_main = False
+        self.words = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "main":
+            self.in_main = True
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.in_main = False
+
+    def handle_data(self, data):
+        if self.in_main:
+            self.words.extend(data.split())
+
+
+def build_site(dataset):
+    root = Path(__file__).resolve().parents[1]
+    output = root / "_site"
+    build_api(dataset, output)
+    shutil.copytree(root / "public", output, dirs_exist_ok=True)
+    for name in ("LICENSE", "CODE_OF_CONDUCT.md"):
+        shutil.copyfile(root / name, output / name)
+
+    pages = [
+        ("Bhagavad Gita API", "index.html", "/"),
+        ("Privacy Policy", "privacy-policy.html", "/privacy-policy.html"),
+        ("Terms & Conditions", "terms-and-conditions.html", "/terms-and-conditions.html"),
+    ]
+    index = []
+    for title, filename, url in pages:
+        text = SearchText()
+        text.feed((output / filename).read_text(encoding="utf-8"))
+        index.append({"title": title, "url": url, "content": " ".join(text.words)})
+    (output / "data.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("dataset", type=Path, help="Path to the bhagavad-gita checkout")
+    build_site(parser.parse_args().dataset)
