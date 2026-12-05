@@ -1,4 +1,4 @@
-name: Build and deploy the Bhagavad Gita API
+name: Build and deploy the Vedic Scriptures APIs
 
 on:
   push:
@@ -32,15 +32,24 @@ jobs:
           path: dataset
           persist-credentials: false
 
-      - name: Assemble the static website and API
-        run: python3 website/scripts/build_site.py dataset
+      - name: Check out the Upanishads dataset
+        uses: actions/checkout@v6
+        with:
+          repository: vedicscriptures/upanishads
+          ref: main
+          path: upanishads
+          persist-credentials: false
+
+      - name: Assemble the static website and APIs
+        run: python3 website/scripts/build_site.py dataset --upanishads upanishads
 
       - name: Verify published files
         working-directory: website/dist
         run: |
           for file in index.html 404.html search.html data.json privacy-policy.html terms-and-conditions.html \
                       assets/site.css assets/playground.js assets/images/kurukshetra.webp \
-                      chapters/index.json chapter/1/index.json slok/index.html slok/1/1/index.json; do
+                      chapters/index.json chapter/1/index.json slok/index.html slok/1/1/index.json \
+                      upanishads/index.json upanishads/isha/index.json upanishads/isha/18/index.json; do
             test -s "$file"
           done
 

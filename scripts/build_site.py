@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from build_api import build_api
+from build_upanishads import build_upanishads
 
 
 class SearchText(HTMLParser):
@@ -30,10 +31,11 @@ class SearchText(HTMLParser):
             self.words.extend(data.split())
 
 
-def build_site(dataset):
+def build_site(dataset, upanishads):
     root = Path(__file__).resolve().parents[1]
     output = root / "dist"
     build_api(dataset, output)
+    build_upanishads(upanishads, output / "upanishads")
     shutil.copytree(root / "public", output, dirs_exist_ok=True)
     for name in ("LICENSE", "CODE_OF_CONDUCT.md"):
         shutil.copyfile(root / name, output / name)
@@ -54,4 +56,6 @@ def build_site(dataset):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", type=Path, help="Path to the bhagavad-gita checkout")
-    build_site(parser.parse_args().dataset)
+    parser.add_argument("--upanishads", type=Path, help="Upanishads checkout (defaults to a sibling of the Gita checkout)")
+    args = parser.parse_args()
+    build_site(args.dataset, args.upanishads or args.dataset.resolve().parent / "upanishads")
