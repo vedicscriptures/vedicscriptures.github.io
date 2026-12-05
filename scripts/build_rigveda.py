@@ -1,15 +1,6 @@
 """Publish the Rigveda catalog, mandalas, suktas and mantras from the data checkout."""
 
-from build_api import read_record, write_index
-
-
-def numbered(records, label):
-    if not isinstance(records, list) or not records:
-        raise ValueError(f"Expected a nonempty list of {label}")
-    for number, record in enumerate(records, start=1):
-        if type(record["number"]) is not int or record["number"] != number:
-            raise ValueError(f"Expected {label} number {number}")
-        yield number, record
+from build_api import numbered, read_record, write_index
 
 
 def build_rigveda(dataset, output):

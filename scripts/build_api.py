@@ -19,6 +19,15 @@ def write_index(directory, data):
         output.write("\n")
 
 
+def numbered(records, label):
+    if not isinstance(records, list) or not records:
+        raise ValueError(f"Expected a nonempty list of {label}")
+    for number, record in enumerate(records, start=1):
+        if type(record["number"]) is not int or record["number"] != number:
+            raise ValueError(f"Expected {label} number {number}")
+        yield number, record
+
+
 def build_api(source, output):
     chapters = {}
     for path in (source / "chapter").glob("*.json"):

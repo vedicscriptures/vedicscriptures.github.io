@@ -234,11 +234,22 @@ The [Rigveda dataset](https://github.com/vedicscriptures/rigveda#source-and-lice
 | [/rigveda/1/1/](https://vedicscriptures.github.io/rigveda/1/1/) | Sukta 1 with its full ordered text and source |
 | [/rigveda/1/1/1/](https://vedicscriptures.github.io/rigveda/1/1/1/) | A single Sanskrit mantra with its source and license |
 
+## Yajurveda API
+
+The [Yajurveda dataset](https://github.com/vedicscriptures/yajurveda#source-and-license) begins with the Madhyandina Vajasaneyi Samhita of the Shukla Yajurveda. It contains 40 chapters and 1,975 Sanskrit mantras. Each chapter and individual mantra identifies its Wikisource revision and CC BY-SA 4.0 license.
+
+| GET endpoint | Response |
+| --- | --- |
+| [/yajurveda/](https://vedicscriptures.github.io/yajurveda/) | List of editions |
+| [/yajurveda/madhyandina/](https://vedicscriptures.github.io/yajurveda/madhyandina/) | Chapter index, counts and sources |
+| [/yajurveda/madhyandina/1/](https://vedicscriptures.github.io/yajurveda/madhyandina/1/) | All mantras of one adhyaya |
+| [/yajurveda/madhyandina/1/1/](https://vedicscriptures.github.io/yajurveda/madhyandina/1/1/) | One mantra, with an editorial note when applicable |
+
 ## Building and publishing
 
-Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch combines the HTML, CSS and JavaScript in `public/` with the latest Gita, Upanishads and Rigveda datasets from their respective `main` branches and deploys the result to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Vedic Scriptures APIs → Run workflow** on the website's `main` branch to publish it immediately.
+Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch combines the HTML, CSS and JavaScript in `public/` with the latest Gita, Upanishads, Rigveda and Yajurveda datasets from their respective `main` branches and deploys the result to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Vedic Scriptures APIs → Run workflow** on the website's `main` branch to publish it immediately.
 
-With the website, `bhagavad-gita`, `upanishads` and `rigveda` repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the Gita dataset’s verse counts.
+With the website, `bhagavad-gita`, `upanishads`, `rigveda` and `yajurveda` repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the Gita dataset’s verse counts.
 
 ```sh
 python3 scripts/build_site.py ../bhagavad-gita
