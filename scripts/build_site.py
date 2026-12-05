@@ -1,4 +1,4 @@
-"""Assemble the HTML site and the static API into _site for GitHub Pages."""
+"""Assemble the HTML site and the static API into dist for GitHub Pages."""
 
 import argparse
 import json
@@ -32,7 +32,7 @@ class SearchText(HTMLParser):
 
 def build_site(dataset):
     root = Path(__file__).resolve().parents[1]
-    output = root / "_site"
+    output = root / "dist"
     build_api(dataset, output)
     shutil.copytree(root / "public", output, dirs_exist_ok=True)
     for name in ("LICENSE", "CODE_OF_CONDUCT.md"):

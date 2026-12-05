@@ -1,4 +1,4 @@
-"""Serve _site locally with the same JSON directory indexes as GitHub Pages."""
+"""Serve dist locally with the same JSON directory indexes as GitHub Pages."""
 
 import argparse
 from functools import partial
@@ -19,7 +19,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
     port = parser.parse_args().port
-    site = Path(__file__).resolve().parents[1] / "_site"
+    site = Path(__file__).resolve().parents[1] / "dist"
     handler = partial(PagesHandler, directory=str(site))
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
         print(f"Preview at http://127.0.0.1:{server.server_port}/", flush=True)

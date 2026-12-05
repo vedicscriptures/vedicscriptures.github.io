@@ -33,10 +33,10 @@ jobs:
           persist-credentials: false
 
       - name: Assemble the static website and API
-        run: python3 website/_scripts/build_site.py dataset
+        run: python3 website/scripts/build_site.py dataset
 
       - name: Verify published files
-        working-directory: website/_site
+        working-directory: website/dist
         run: |
           for file in index.html 404.html search.html data.json privacy-policy.html terms-and-conditions.html \
                       assets/site.css assets/playground.js assets/images/kurukshetra.webp \
@@ -47,7 +47,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: website/_site
+          path: website/dist
 
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

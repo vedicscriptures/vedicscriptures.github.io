@@ -9,7 +9,7 @@
 
 ## GET /slok/:ch/:sl
 
-**api-method**: get 
+**api-method**: get
 
 **url**: https://vedicscriptures.github.io/slok/:ch/:sl
 
@@ -139,7 +139,7 @@ fetch('https://vedicscriptures.github.io/slok/1/1')
 
 ## GET /chapters
 
-**api-method**: get 
+**api-method**: get
 
 **url**: https://vedicscriptures.github.io/chapters
 
@@ -182,7 +182,7 @@ fetch('https://vedicscriptures.github.io/chapters')
 
 ## GET /chapter/:ch
 
-**api-method**: get 
+**api-method**: get
 
 **url**: https://vedicscriptures.github.io/chapter/:ch
 
@@ -220,8 +220,8 @@ Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](http
 With both repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the dataset’s verse counts.
 
 ```sh
-python3 _scripts/build_site.py ../bhagavad-gita
-python3 _scripts/preview.py
+python3 scripts/build_site.py ../bhagavad-gita
+python3 scripts/preview.py
 ```
 
 The workflow requires **Settings → Pages → Build and deployment → Source** to be set to **GitHub Actions**.
