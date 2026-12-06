@@ -82,6 +82,7 @@ jobs:
                       assets/site.css assets/playground.js assets/images/kurukshetra.webp \
                       chapters/index.json chapter/1/index.json slok/index.html slok/1/1/index.json \
                       upanishads/index.json upanishads/isha/index.json upanishads/isha/18/index.json \
+                      upanishads/kena/index.json upanishads/kena/1/index.json upanishads/kena/35/index.json \
                       rigveda/index.json rigveda/1/index.json rigveda/1/1/index.json \
                       rigveda/1/1/1/index.json rigveda/10/191/4/index.json \
                       yajurveda/index.json yajurveda/madhyandina/index.json yajurveda/madhyandina/1/index.json \

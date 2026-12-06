@@ -2,7 +2,21 @@
 
 import re
 
-from build_api import read_record, write_index
+from build_api import numbered, read_record, write_index
+
+
+def validate_khandas(khandas, mantras, path):
+    offset = 0
+    for number, khanda in numbered(khandas, "khanda"):
+        count = khanda["mantra_count"]
+        if type(count) is not int or count < 1 or offset + count > len(mantras):
+            raise ValueError(f"Invalid size for khanda {number} in {path}")
+        for local, mantra in enumerate(mantras[offset:offset + count], start=1):
+            if (mantra["khanda"], mantra["number_in_khanda"]) != (number, local):
+                raise ValueError(f"Expected khanda {number}, mantra {local} in {path}")
+        offset += count
+    if offset != len(mantras):
+        raise ValueError(f"Khandas do not cover every mantra in {path}")
 
 
 def build_upanishads(dataset, output):
@@ -19,6 +33,8 @@ def build_upanishads(dataset, output):
         mantras = work.pop("mantras")
         if not mantras or len(mantras) != work["mantra_count"]:
             raise ValueError(f"Incorrect mantra count in {path}")
+        if "khandas" in work:
+            validate_khandas(work["khandas"], mantras, path)
         source = work["source"]
         for key in ("attribution", "url", "license", "license_url"):
             if not source.get(key):

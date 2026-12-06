@@ -220,6 +220,8 @@ fetch('https://vedicscriptures.github.io/chapter/1')
 | [/upanishads/](https://vedicscriptures.github.io/upanishads/) | List of available works |
 | [/upanishads/isha/](https://vedicscriptures.github.io/upanishads/isha/) | Isha Upanishad metadata, opening and closing invocations, source and license |
 | [/upanishads/isha/1/](https://vedicscriptures.github.io/upanishads/isha/1/) | One Sanskrit mantra with its attribution. Use a number from 1 to 18. |
+| [/upanishads/kena/](https://vedicscriptures.github.io/upanishads/kena/) | Kena Upanishad metadata, both invocations, the four khandas, source and license |
+| [/upanishads/kena/10/](https://vedicscriptures.github.io/upanishads/kena/10/) | First mantra of khanda 2. Use the continuous API number from 1 to 35. Each record includes `khanda` and `number_in_khanda`. |
 
 The Upanishads texts and edition-specific licenses are maintained in [vedicscriptures/upanishads](https://github.com/vedicscriptures/upanishads).
 
