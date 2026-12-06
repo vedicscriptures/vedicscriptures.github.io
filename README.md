@@ -16,34 +16,38 @@ The [library homepage](https://vedicscriptures.github.io/) links to six collecti
 
 ## 🚀 API Reference
 
-1. GET [/slok/:ch/:sl](#get-slokchsl)
-2. GET [/chapters](#get-chapters)
-3. GET [/chapter/:ch](#get-chapterch)
+| GET route | Response | Live example |
+| --- | --- | --- |
+| `/bhagavad-gita/` | Metadata for all 18 chapters | [All chapters](https://vedicscriptures.github.io/bhagavad-gita/) |
+| `/bhagavad-gita/:ch/` | Metadata for one chapter | [Chapter 1](https://vedicscriptures.github.io/bhagavad-gita/1/) |
+| `/bhagavad-gita/:ch/:sl/` | One Sanskrit verse, transliteration and commentaries | [Chapter 1, verse 1](https://vedicscriptures.github.io/bhagavad-gita/1/1/) |
 
-## GET /slok/:ch/:sl
+<a id="get-slokchsl"></a>
+
+## GET /bhagavad-gita/:ch/:sl/
 
 **api-method**: get
 
-**url**: https://vedicscriptures.github.io/slok/:ch/:sl
+**url**: https://vedicscriptures.github.io/bhagavad-gita/:ch/:sl/
 
 **description**: Retrieve specific slok and chapter from Shreemad Bhagavad Gita.
 
-**Query parameters**:
+**Path parameters**
   - **ch** (_Chapter Number_)
     - **type**: _integer_
     - **description**: _specific chapter number from any of the 18 chapters_
-    - **required**: _optional_
+    - **required**: _yes_
     - **example**: _1 to 18_
   - **sl** (_Slok Number_)
     - **type**: _integer_
     - **description**: _specific slok number available in that particular chapter_
-    - **required**: _optional_
+    - **required**: _yes_
     - **example**: _1_
 
 ### Example (JSON Fetch)
 
 ```js
-fetch('https://vedicscriptures.github.io/slok/1/1')
+fetch('https://vedicscriptures.github.io/bhagavad-gita/1/1/')
   .then(response => response.json())
   .then(data => console.log(data));
 ```
@@ -150,18 +154,20 @@ fetch('https://vedicscriptures.github.io/slok/1/1')
 }
 ```
 
-## GET /chapters
+<a id="get-chapters"></a>
+
+## GET /bhagavad-gita/
 
 **api-method**: get
 
-**url**: https://vedicscriptures.github.io/chapters
+**url**: https://vedicscriptures.github.io/bhagavad-gita/
 
 **description**: Retrieve details of all chapters in Shreemad Bhagavad Gita.
 
 ### Example (JSON Fetch)
 
 ```js
-fetch('https://vedicscriptures.github.io/chapters')
+fetch('https://vedicscriptures.github.io/bhagavad-gita/')
   .then(response => response.json())
   .then(data => console.log(data));
 ```
@@ -193,11 +199,13 @@ fetch('https://vedicscriptures.github.io/chapters')
 ]
 ```
 
-## GET /chapter/:ch
+<a id="get-chapterch"></a>
+
+## GET /bhagavad-gita/:ch/
 
 **api-method**: get
 
-**url**: https://vedicscriptures.github.io/chapter/:ch
+**url**: https://vedicscriptures.github.io/bhagavad-gita/:ch/
 
 **description**: Retrieve details of a specific chapter in Shreemad Bhagavad Gita.
 
@@ -211,7 +219,7 @@ fetch('https://vedicscriptures.github.io/chapters')
 ### Example (JSON Fetch)
 
 ```js
-fetch('https://vedicscriptures.github.io/chapter/1')
+fetch('https://vedicscriptures.github.io/bhagavad-gita/1/')
   .then(response => response.json())
   .then(data => console.log(data));
 ```

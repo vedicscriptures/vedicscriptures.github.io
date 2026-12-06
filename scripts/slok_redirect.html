@@ -5,5 +5,5 @@
         ? Number(chapterInPath[1])
         : Math.floor(Math.random() * verseCounts.length) + 1;
     const verse = Math.floor(Math.random() * verseCounts[chapter - 1]) + 1;
-    location.assign(chapterInPath ? `${verse}/` : `${chapter}/${verse}/`);
+    location.replace(`/bhagavad-gita/${chapter}/${verse}/`);
 </script>

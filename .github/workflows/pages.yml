@@ -83,6 +83,8 @@ jobs:
                       docs/bhagavad-gita/18/index.html docs/upanishads/katha/index.html docs/rigveda/10/191/index.html \
                       docs/yajurveda/40/index.html docs/samaveda/uttararchika/651/index.html docs/atharvaveda/20/143/index.html \
                       chapters/index.json chapter/1/index.json slok/index.html slok/1/1/index.json \
+                      bhagavad-gita/index.json bhagavad-gita/1/index.json bhagavad-gita/1/1/index.json \
+                      bhagavad-gita/18/index.json bhagavad-gita/18/78/index.json \
                       upanishads/index.json upanishads/isha/index.json upanishads/isha/18/index.json \
                       upanishads/kena/index.json upanishads/kena/1/index.json upanishads/kena/35/index.json \
                       upanishads/katha/index.json upanishads/katha/1/index.json upanishads/katha/72/index.json \
@@ -99,6 +101,9 @@ jobs:
                       atharvaveda/shaunaka/20/143/9/index.json; do
             test -s "$file"
           done
+          cmp bhagavad-gita/index.json chapters/index.json
+          cmp bhagavad-gita/1/index.json chapter/1/index.json
+          cmp bhagavad-gita/1/1/index.json slok/1/1/index.json
           if grep -rEl --include='index.json' '^[[:space:]]*"sources?"[[:space:]]*:' .; then
             echo "Edition sources belong in the dataset READMEs."
             exit 1

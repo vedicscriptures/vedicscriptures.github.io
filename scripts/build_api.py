@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from shutil import copyfile
 from pathlib import Path
 
 
@@ -26,6 +27,12 @@ def write_index(directory, data):
     with (directory / "index.json").open("w", encoding="utf-8") as output:
         json.dump(api_payload(data), output, ensure_ascii=False, indent=4)
         output.write("\n")
+
+
+def write_gita_index(directory, data, legacy_directory):
+    write_index(directory, data)
+    legacy_directory.mkdir(parents=True, exist_ok=True)
+    copyfile(directory / "index.json", legacy_directory / "index.json")
 
 
 def numbered(records, label, start=1):
@@ -68,17 +75,19 @@ def build_api(source, output):
             raise ValueError(f"Chapter {number} must contain verses 1 through {count + 1}")
 
     ordered_chapters = [chapters[n] for n in sorted(chapters)]
-    write_index(output / "chapters", ordered_chapters)
+    gita_root = output / "bhagavad-gita"
+    write_gita_index(gita_root, ordered_chapters, output / "chapters")
     counts = [chapter["verses_count"] for chapter in ordered_chapters]
     template = Path(__file__).with_name("slok_redirect.html").read_text(encoding="utf-8")
     redirect = template.replace("{{ verse_counts }}", json.dumps(counts))
     slok_root = output / "slok"
     for number, chapter in chapters.items():
-        write_index(output / "chapter" / str(number), chapter)
-        chapter_dir = slok_root / str(number)
+        chapter_dir = gita_root / str(number)
+        legacy_slok_dir = slok_root / str(number)
+        write_gita_index(chapter_dir, chapter, output / "chapter" / str(number))
         for verse, slok in verses[number].items():
-            write_index(chapter_dir / str(verse), slok)
-        (chapter_dir / "index.html").write_text(redirect, encoding="utf-8")
+            write_gita_index(chapter_dir / str(verse), slok, legacy_slok_dir / str(verse))
+        (legacy_slok_dir / "index.html").write_text(redirect, encoding="utf-8")
     (slok_root / "index.html").write_text(redirect, encoding="utf-8")
 
     print(f"Generated {len(chapters)} chapters and {sum(map(len, verses.values()))} slok records")

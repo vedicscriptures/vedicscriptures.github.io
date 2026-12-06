@@ -10,7 +10,7 @@ from build_api import read_record
 TEMPLATE = Template(Path(__file__).with_name("library_page.html").read_text(encoding="utf-8"))
 BASE = "https://vedicscriptures.github.io"
 COLLECTIONS = {
-    "bhagavad-gita": ("Bhagavad Gita", "श्रीमद्भगवद्गीता", "गी", "clay", "Sanskrit verses with transliterations, translations and commentaries.", "chapters"),
+    "bhagavad-gita": ("Bhagavad Gita", "श्रीमद्भगवद्गीता", "गी", "clay", "Sanskrit verses with transliterations, translations and commentaries.", "bhagavad-gita"),
     "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read the Isha, Kena and Katha Upanishads in Sanskrit, with their invocations and traditional divisions.", "upanishads"),
     "rigveda": ("Rigveda", "ऋग्वेदः", "ऋ", "pine", "The accented Sanskrit Samhita arranged by mandala, sukta and mantra.", "rigveda"),
     "yajurveda": ("Yajurveda", "यजुर्वेदः", "य", "ochre", "The Madhyandina recension of the Shukla Yajurveda, arranged by adhyaya.", "yajurveda/madhyandina"),
@@ -20,7 +20,7 @@ COLLECTIONS = {
 
 # A working example of each supported resource shape, relative to the API root.
 EXAMPLES = {
-    "bhagavad-gita": [("All chapters", "chapters"), ("Chapter", "chapter/1"), ("Verse", "slok/1/1")],
+    "bhagavad-gita": [("All chapters", "bhagavad-gita"), ("Chapter", "bhagavad-gita/1"), ("Verse", "bhagavad-gita/1/1")],
     "upanishads": [("Works", "upanishads"), ("Work", "upanishads/katha"), ("Mantra", "upanishads/katha/1")],
     "rigveda": [("Mandalas", "rigveda"), ("Mandala", "rigveda/1"), ("Sukta", "rigveda/1/1"), ("Mantra", "rigveda/1/1/1")],
     "yajurveda": [("Editions", "yajurveda"), ("Edition", "yajurveda/madhyandina"), ("Adhyaya", "yajurveda/madhyandina/1"), ("Mantra", "yajurveda/madhyandina/1/1")],
@@ -29,7 +29,7 @@ EXAMPLES = {
 }
 
 FIELDS = {
-    "bhagavad-gita": "Use the chapter and verse numbers in /slok/{chapter}/{verse}/. The slok field contains Sanskrit and transliteration gives the Roman text. Author entries contain translations and commentaries. Each chapter has a closing colophon after its numbered verses.",
+    "bhagavad-gita": "Use the chapter and verse numbers in /bhagavad-gita/{chapter}/{verse}/. The slok field contains Sanskrit and transliteration gives the Roman text. Author entries contain translations and commentaries. Each chapter has a closing colophon after its numbered verses.",
     "upanishads": "Use /upanishads/{work}/{number}/ with a work identifier from the catalog. Each record includes number and text. Kena adds the khanda. Katha adds the adhyaya, valli and local number.",
     "rigveda": "Use /rigveda/{mandala}/{sukta}/{mantra}/. Numbers start at 1 within each parent. A sukta returns its ordered mantras. Each mantra includes its number and accented Sanskrit text.",
     "yajurveda": "Use /yajurveda/madhyandina/{adhyaya}/{mantra}/. The edition index gives the count for each adhyaya. A mantra returns its number and Sanskrit text, with an editorial note where applicable.",
@@ -80,7 +80,8 @@ def verses(rows, raw_prefix, *, gita=False):
             local = row.get("number_in_khanda", row.get("number_in_valli"))
             label += f' · {group}, mantra {local}'
         text = row["slok"] if gita else row["text"]
-        raw = link(f'/{raw_prefix}/{number}/index.json', 'JSON ↗')
+        raw_path = f'/{raw_prefix}/{number}/'
+        raw = link(raw_path if gita else raw_path + 'index.json', 'JSON ↗')
         html.append(f'<article class="verse" id="verse-{number}" tabindex="-1"><div class="verse-meta">'
                     f'{link(f"#verse-{number}", label)}{raw}</div><p class="sanskrit-text" lang="sa">{escape(text)}</p>')
         if gita and row.get("transliteration"):
@@ -153,11 +154,11 @@ def gita(c):
         n, count = ch["chapter_number"], ch["verses_count"]
         title = f'Chapter {n} · {ch["translation"]}'
         links.append((f'{c.base}{n}/', f'Chapter {n}', f'{ch["translation"]} · {count} verses'))
-        rows = [c.read(f'slok/{n}/{v}') for v in range(1, count + 2)]
+        rows = [c.read(f'{c.root}/{n}/{v}') for v in range(1, count + 2)]
         rows[-1]["_closing"] = True
         body = f'<h2 lang="sa">{escape(ch["name"])}</h2><p>{escape(ch["summary"]["en"])}</p>'
-        c.publish(f'{n}/', title, ch["meaning"]["en"], body + verses(rows, f'slok/{n}', gita=True),
-                  f'chapter/{n}', bounds=(1, count + 1))
+        c.publish(f'{n}/', title, ch["meaning"]["en"], body + verses(rows, f'{c.root}/{n}', gita=True),
+                  f'{c.root}/{n}', bounds=(1, count + 1))
     c.landing(f'{len(chapters)} chapters · {sum(x["verses_count"] for x in chapters):,} verses', "Chapters", links)
 
 

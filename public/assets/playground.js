@@ -20,10 +20,10 @@ let view = "response";
 let requestId = 0;
 
 function route() {
-  if (endpoint.value === "chapters") return "chapters/index.json";
+  if (endpoint.value === "chapters") return "bhagavad-gita/";
   const number = chapter.value || 1;
-  if (endpoint.value === "chapter") return `chapter/${number}/index.json`;
-  return `slok/${number}/${verse.value || 1}/index.json`;
+  if (endpoint.value === "chapter") return `bhagavad-gita/${number}/`;
+  return `bhagavad-gita/${number}/${verse.value || 1}/`;
 }
 
 function renderCode() {
@@ -65,7 +65,7 @@ async function runRequest() {
   try {
     // Load chapter metadata once to populate the selectors. A failed load is retried.
     if (!chapters.length) {
-      const list = await getJson("chapters/index.json");
+      const list = await getJson("bhagavad-gita/");
       if (current !== requestId) return;
       chapters = list;
       for (const item of chapters) {
