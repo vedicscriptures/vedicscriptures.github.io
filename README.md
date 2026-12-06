@@ -10,7 +10,7 @@ Choose an API and endpoint to run a request, inspect the JSON response or copy t
 | Collection | Documentation and reader |
 | --- | --- |
 | Bhagavad Gita | [Chapters, verses and translations](https://vedicscriptures.github.io/docs/bhagavad-gita/) |
-| Upanishads | [Isha, Kena, Katha, Prashna, Mundaka, Mandukya and Taittiriya](https://vedicscriptures.github.io/docs/upanishads/) |
+| Upanishads | [Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya and Aitareya](https://vedicscriptures.github.io/docs/upanishads/) |
 | Rigveda | [Mandalas and suktas](https://vedicscriptures.github.io/docs/rigveda/) |
 | Yajurveda | [Madhyandina adhyayas](https://vedicscriptures.github.io/docs/yajurveda/) |
 | Samaveda | [Kauthuma archikas](https://vedicscriptures.github.io/docs/samaveda/) |
@@ -255,8 +255,10 @@ fetch('https://vedicscriptures.github.io/bhagavad-gita/1/')
 | [/upanishads/mandukya/2/](https://vedicscriptures.github.io/upanishads/mandukya/2/) | Mantra 2. Select records 1–12 in the [playground](https://vedicscriptures.github.io/?resource=upanishads/mandukya/2#playground). |
 | [/upanishads/taittiriya/](https://vedicscriptures.github.io/upanishads/taittiriya/) | Work metadata, the three vallis and their anuvaka counts. [Read Taittiriya](https://vedicscriptures.github.io/docs/upanishads/taittiriya/). |
 | [/upanishads/taittiriya/13/](https://vedicscriptures.github.io/upanishads/taittiriya/13/) | First anuvaka of the Brahmananda Valli. [Explore records 1–31 in the playground](https://vedicscriptures.github.io/?resource=upanishads/taittiriya/13#playground). |
+| [/upanishads/aitareya/](https://vedicscriptures.github.io/upanishads/aitareya/) | Three adhyayas, the first chapter’s three khandas, the opening invocation and closing colophon. [Read Aitareya](https://vedicscriptures.github.io/docs/upanishads/aitareya/). |
+| [/upanishads/aitareya/32/](https://vedicscriptures.github.io/upanishads/aitareya/32/) | Chapter 3, mantra 3. [Explore records 1–33 in the playground](https://vedicscriptures.github.io/?resource=upanishads/aitareya/32#playground). |
 
-The seven Devanagari transcriptions are by Sanskrit Wikisource contributors and licensed under CC BY-SA 4.0. Prashna uses [revision 400463](https://sa.wikisource.org/w/index.php?oldid=400463), Mundaka uses [revision 415828](https://sa.wikisource.org/w/index.php?oldid=415828) and Mandukya uses [revision 414993](https://sa.wikisource.org/w/index.php?oldid=414993). The Taittiriya [work index](https://sa.wikisource.org/w/index.php?oldid=41423) links its three vallis. The dataset README documents the revision used for each valli and how the records are numbered. [Upanishads sources and license](https://github.com/vedicscriptures/upanishads#source-and-license)
+The eight Devanagari transcriptions are by Sanskrit Wikisource contributors and licensed under CC BY-SA 4.0. Prashna uses [revision 400463](https://sa.wikisource.org/w/index.php?oldid=400463), Mundaka uses [revision 415828](https://sa.wikisource.org/w/index.php?oldid=415828) and Mandukya uses [revision 414993](https://sa.wikisource.org/w/index.php?oldid=414993). The Taittiriya [work index](https://sa.wikisource.org/w/index.php?oldid=41423) links its three vallis. Aitareya uses [revision 230282](https://sa.wikisource.org/w/index.php?oldid=230282). The dataset README documents each edition and how its records are numbered. [Upanishads sources and license](https://github.com/vedicscriptures/upanishads#source-and-license)
 
 ## Rigveda API
 

@@ -39,6 +39,22 @@ def validate_nested_sections(chapters, chapter_unit, section_unit, mantras, path
         raise ValueError(f"Sections do not cover every mantra in {path}")
 
 
+def validate_adhyayas(chapters, mantras, path):
+    if any("vallis" in chapter for chapter in chapters):
+        validate_nested_sections(chapters, "adhyaya", "valli", mantras, path)
+        return
+    validate_sections(chapters, "adhyaya", mantras, path)
+    start = 0
+    for chapter in chapters:
+        end = start + chapter["mantra_count"]
+        rows = mantras[start:end]
+        if "khandas" in chapter:
+            validate_sections(chapter["khandas"], "khanda", rows, path)
+        elif any("khanda" in row or "number_in_khanda" in row for row in rows):
+            raise ValueError(f"Unexpected khanda in adhyaya {chapter['number']} in {path}")
+        start = end
+
+
 def build_upanishads(dataset, output):
     files = sorted((dataset / "texts").glob("*.json"))
     if not files:
@@ -72,7 +88,7 @@ def build_upanishads(dataset, output):
                 raise ValueError(f"Missing source {key} in {path}")
 
         if "adhyayas" in work:
-            validate_nested_sections(work["adhyayas"], "adhyaya", "valli", mantras, path)
+            validate_adhyayas(work["adhyayas"], mantras, path)
         if "mundakas" in work:
             validate_nested_sections(work["mundakas"], "mundaka", "khanda", mantras, path)
         for number, mantra in enumerate(mantras, start=1):

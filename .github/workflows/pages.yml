@@ -98,6 +98,8 @@ jobs:
                       docs/upanishads/taittiriya/index.html upanishads/taittiriya/index.json \
                       upanishads/taittiriya/1/index.json upanishads/taittiriya/13/index.json \
                       upanishads/taittiriya/22/index.json upanishads/taittiriya/31/index.json \
+                      docs/upanishads/aitareya/index.html upanishads/aitareya/index.json \
+                      upanishads/aitareya/1/index.json upanishads/aitareya/24/index.json upanishads/aitareya/33/index.json \
                       rigveda/index.json rigveda/1/index.json rigveda/1/1/index.json \
                       rigveda/1/1/1/index.json rigveda/10/191/4/index.json \
                       yajurveda/index.json yajurveda/madhyandina/index.json yajurveda/madhyandina/1/index.json \
