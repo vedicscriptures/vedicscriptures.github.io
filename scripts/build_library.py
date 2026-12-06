@@ -12,7 +12,7 @@ TEMPLATE = Template(Path(__file__).with_name("library_page.html").read_text(enco
 BASE = "https://vedicscriptures.github.io"
 COLLECTIONS = {
     "bhagavad-gita": ("Bhagavad Gita", "श्रीमद्भगवद्गीता", "गी", "clay", "Sanskrit verses with transliterations, translations and commentaries.", "bhagavad-gita"),
-    "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read the Isha, Kena, Katha, Prashna, Mundaka and Mandukya Upanishads in Sanskrit, with their invocations and traditional divisions.", "upanishads"),
+    "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read the Isha, Kena, Katha, Prashna, Mundaka, Mandukya and Taittiriya Upanishads in Sanskrit, with their invocations and traditional divisions.", "upanishads"),
     "rigveda": ("Rigveda", "ऋग्वेदः", "ऋ", "pine", "The accented Sanskrit Samhita arranged by mandala, sukta and mantra.", "rigveda"),
     "yajurveda": ("Yajurveda", "यजुर्वेदः", "य", "ochre", "The Madhyandina recension of the Shukla Yajurveda, arranged by adhyaya.", "yajurveda/madhyandina"),
     "samaveda": ("Samaveda", "सामवेदः", "सा", "teal", "The Kauthuma recension in Devanagari with Sama accents, arranged in two archikas.", "samaveda/kauthuma"),
@@ -31,7 +31,7 @@ EXAMPLES = {
 
 FIELDS = {
     "bhagavad-gita": "Use the chapter and verse numbers in /bhagavad-gita/{chapter}/{verse}/. The slok field contains Sanskrit and transliteration gives the Roman text. Author entries contain translations and commentaries. Each chapter has a closing colophon after its numbered verses.",
-    "upanishads": "Use /upanishads/{work}/{number}/ with a work identifier from the catalog. Each record includes number and text. Kena adds the khanda, Katha the adhyaya and valli, Prashna the question, and Mundaka the mundaka and khanda. Each division has its own local numbering.",
+    "upanishads": "Use /upanishads/{work}/{number}/ with a work identifier from the catalog. Each record includes number and text. Kena adds the khanda, Katha the adhyaya and valli, Prashna the question, and Mundaka the mundaka and khanda. Taittiriya gives a complete anuvaka with its valli and anuvaka numbers. Each division has its own local numbering.",
     "rigveda": "Use /rigveda/{mandala}/{sukta}/{mantra}/. Numbers start at 1 within each parent. A sukta returns its ordered mantras. Each mantra includes its number and accented Sanskrit text.",
     "yajurveda": "Use /yajurveda/madhyandina/{adhyaya}/{mantra}/. The edition index gives the count for each adhyaya. A mantra returns its number and Sanskrit text, with an editorial note where applicable.",
     "samaveda": "Use /samaveda/kauthuma/{archika}/{number}/. Purvarchika uses numbers 1–650 and Uttararchika uses 651–1875. Uttararchika also reports the printed group-local number.",
@@ -70,6 +70,9 @@ def verses(rows, raw_prefix, *, gita=False):
             if "mundaka" in row:
                 group = f'Mundaka {row["mundaka"]} · {group}'
             local = row["number_in_khanda"]
+        elif "anuvaka" in row:
+            group = f'Valli {row["valli"]}'
+            local = row["anuvaka"]
         elif "valli" in row:
             group = f'Adhyaya {row["adhyaya"]} · Valli {row["valli"]}'
             local = row["number_in_valli"]
@@ -84,6 +87,8 @@ def verses(rows, raw_prefix, *, gita=False):
             label = f'Record {number} · Peace invocation'
         elif gita and row.get("_closing"):
             label = f'Record {number} · Colophon'
+        elif "anuvaka" in row:
+            label = f'Record {number} · {group}, anuvaka {local}'
         elif group:
             label += f' · {group}, mantra {local}'
         text = row["slok"] if gita else row["text"]
@@ -189,13 +194,17 @@ def upanishads(c):
         raw = f'upanishads/{slug}'
         c.number_choices(raw, 1, count)
         meta = c.read(raw)
+        if "record_unit" in meta:
+            c.choices[raw]["unitLabel"] = meta["record_unit"].capitalize()
         rows = [c.read(f'{raw}/{n}') for n in range(1, count + 1)]
         links.append((c.base + slug + '/', title, f'{count} numbered records'))
         body = f'<h2 lang="sa">{escape(work["name"])}</h2>'
-        if "prashnas" in meta or "mundakas" in meta:
+        if "prashnas" in meta or "mundakas" in meta or "vallis" in meta:
             if "mundakas" in meta:
                 heading = "Khandas"
                 sections = [khanda for mundaka in meta["mundakas"] for khanda in mundaka["khandas"]]
+            elif "vallis" in meta:
+                heading, sections = "Vallis", meta["vallis"]
             else:
                 heading = "Questions"
                 sections = meta["prashnas"]
@@ -206,9 +215,13 @@ def upanishads(c):
                 section_links.append((f"#verse-{first}", section["name"], f"Records {first}–{first + size - 1}"))
                 first += size
             body += grid(heading, section_links)
-        for key, label in [("opening_invocation", "Opening invocation"), ("closing_invocation", "Closing invocation"), ("closing_formula", "Closing formula")]:
-            if meta.get(key):
-                body += f'<details class="invocation"><summary>{label}</summary><p class="sanskrit-text" lang="sa">{escape(meta[key])}</p></details>'
+        prayers = [("Opening invocation", meta.get("opening_invocation"))]
+        prayers.extend((f'Valli {v["number"]} opening invocation', v["opening_invocation"])
+                       for v in meta.get("vallis", []) if "opening_invocation" in v)
+        prayers.extend([("Closing invocation", meta.get("closing_invocation")), ("Closing formula", meta.get("closing_formula"))])
+        for label, text in prayers:
+            if text:
+                body += f'<details class="invocation"><summary>{label}</summary><p class="sanskrit-text" lang="sa">{escape(text)}</p></details>'
         summary = f'{meta["veda"]} · {count} numbered records. ' + meta.get("numbering_note", "")
         c.publish(slug + '/', title, summary.strip(), body + verses(rows, raw), raw, bounds=(1, count))
     c.landing(f'{len(works)} works · {sum(w["mantra_count"] for w in works)} records', "Works", links)

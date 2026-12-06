@@ -54,11 +54,14 @@ function setParameters(keep, preferred = []) {
     }
     const label = document.createElement("label");
     label.htmlFor = field.id;
-    label.textContent = collection.endpoints[level];
+    label.textContent = collection.choices[parent].unitLabel || collection.endpoints[level];
     const wrapper = document.createElement("div");
     wrapper.append(label, field);
     parameters.append(wrapper);
   }
+  const lastLevel = collection.endpoints.length - 1;
+  const parent = route().split("/").slice(0, lastLevel).join("/");
+  endpoint.options[lastLevel].text = collection.choices[parent]?.unitLabel || collection.endpoints[lastLevel];
 }
 
 function selectApi(slug, segments = []) {

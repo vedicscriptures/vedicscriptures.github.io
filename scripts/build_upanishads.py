@@ -5,14 +5,15 @@ import re
 from build_api import numbered, read_record, write_index
 
 
-def validate_sections(sections, unit, mantras, path):
+def validate_sections(sections, unit, mantras, path, local_field=None):
     offset = 0
+    local_field = local_field or f"number_in_{unit}"
     for number, section in numbered(sections, unit):
         count = section["mantra_count"]
         if type(count) is not int or count < 1 or offset + count > len(mantras):
             raise ValueError(f"Invalid size for {unit} {number} in {path}")
         for local, mantra in enumerate(mantras[offset:offset + count], start=1):
-            if (mantra[unit], mantra[f"number_in_{unit}"]) != (number, local):
+            if (mantra[unit], mantra[local_field]) != (number, local):
                 raise ValueError(f"Expected {unit} {number}, mantra {local} in {path}")
         offset += count
     if offset != len(mantras):
@@ -63,6 +64,8 @@ def build_upanishads(dataset, output):
             validate_sections(work["khandas"], "khanda", mantras, path)
         if "prashnas" in work:
             validate_sections(work["prashnas"], "prashna", mantras, path)
+        if "vallis" in work:
+            validate_sections(work["vallis"], "valli", mantras, path, local_field="anuvaka")
         source = work["source"]
         for key in ("attribution", "url", "license", "license_url"):
             if not source.get(key):
@@ -81,4 +84,4 @@ def build_upanishads(dataset, output):
         catalog.append({key: work[key] for key in ("id", "title", "name", "language", "mantra_count")})
 
     write_index(output, catalog)
-    print(f"Generated {len(catalog)} Upanishad work(s) and {sum(w['mantra_count'] for w in catalog)} mantras")
+    print(f"Generated {len(catalog)} Upanishad work(s) and {sum(w['mantra_count'] for w in catalog)} records")
