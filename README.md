@@ -257,11 +257,23 @@ The [Samaveda dataset](https://github.com/vedicscriptures/samaveda#source-and-li
 | [/samaveda/kauthuma/uttararchika/](https://vedicscriptures.github.io/samaveda/kauthuma/uttararchika/) | All 1,225 Uttararchika mantras |
 | [/samaveda/kauthuma/uttararchika/651/](https://vedicscriptures.github.io/samaveda/kauthuma/uttararchika/651/) | A single mantra with its continuous and group-local numbers |
 
+## Atharvaveda API
+
+The [Shaunaka dataset](https://github.com/vedicscriptures/atharvaveda#source-and-license) contains 20 kandas, 731 suktas and 5,933 mantra records from the accented Wikisource transcription under CC BY-SA 4.0. The URL uses the reading position within the sukta. The JSON preserves the printed number separately, including repeated labels. The chapter files are also available on [Kaggle](https://www.kaggle.com/datasets/ptprashanttripathi/atharvaveda-api-database).
+
+| GET endpoint | Response |
+| --- | --- |
+| [/atharvaveda/](https://vedicscriptures.github.io/atharvaveda/) | Available editions |
+| [/atharvaveda/shaunaka/](https://vedicscriptures.github.io/atharvaveda/shaunaka/) | Kandas, totals, source and license |
+| [/atharvaveda/shaunaka/1/](https://vedicscriptures.github.io/atharvaveda/shaunaka/1/) | Full kanda |
+| [/atharvaveda/shaunaka/1/1/](https://vedicscriptures.github.io/atharvaveda/shaunaka/1/1/) | Full sukta |
+| [/atharvaveda/shaunaka/1/1/1/](https://vedicscriptures.github.io/atharvaveda/shaunaka/1/1/1/) | One mantra and its attribution |
+
 ## Building and publishing
 
-Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch combines the HTML, CSS and JavaScript in `public/` with the latest Gita, Upanishads, Rigveda, Yajurveda and Samaveda datasets from their respective `main` branches and deploys the result to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Vedic Scriptures APIs → Run workflow** on the website's `main` branch to publish it immediately.
+Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch combines the HTML, CSS and JavaScript in `public/` with the latest Gita, Upanishads, Rigveda, Yajurveda, Samaveda and Atharvaveda datasets from their respective `main` branches and deploys the result to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Vedic Scriptures APIs → Run workflow** on the website's `main` branch to publish it immediately.
 
-With the website, `bhagavad-gita`, `upanishads`, `rigveda`, `yajurveda` and `samaveda` repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the Gita dataset’s verse counts.
+With the website, `bhagavad-gita`, `upanishads`, `rigveda`, `yajurveda`, `samaveda` and `atharvaveda` repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the Gita dataset’s verse counts.
 
 ```sh
 python3 scripts/build_site.py ../bhagavad-gita
