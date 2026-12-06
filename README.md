@@ -8,7 +8,7 @@ The [library homepage](https://vedicscriptures.github.io/) links to six collecti
 | Collection | Documentation and reader |
 | --- | --- |
 | Bhagavad Gita | [Chapters, verses and translations](https://vedicscriptures.github.io/docs/bhagavad-gita/) |
-| Upanishads | [Isha, Kena and Katha](https://vedicscriptures.github.io/docs/upanishads/) |
+| Upanishads | [Isha, Kena, Katha and Prashna](https://vedicscriptures.github.io/docs/upanishads/) |
 | Rigveda | [Mandalas and suktas](https://vedicscriptures.github.io/docs/rigveda/) |
 | Yajurveda | [Madhyandina adhyayas](https://vedicscriptures.github.io/docs/yajurveda/) |
 | Samaveda | [Kauthuma archikas](https://vedicscriptures.github.io/docs/samaveda/) |
@@ -245,8 +245,10 @@ fetch('https://vedicscriptures.github.io/bhagavad-gita/1/')
 | [/upanishads/kena/10/](https://vedicscriptures.github.io/upanishads/kena/10/) | First mantra of khanda 2. Use the continuous API number from 1 to 35. Each record includes `khanda` and `number_in_khanda`. |
 | [/upanishads/katha/](https://vedicscriptures.github.io/upanishads/katha/) | Both adhyayas, the six vallis, invocations and closing formula |
 | [/upanishads/katha/72/](https://vedicscriptures.github.io/upanishads/katha/72/) | First mantra of adhyaya 2, valli 1. Records 1–119 are the main text. Record 120 is the peace invocation numbered 2.3.19 in this edition. |
+| [/upanishads/prashna/](https://vedicscriptures.github.io/upanishads/prashna/) | Names and sizes of all six questions and both invocations |
+| [/upanishads/prashna/33/](https://vedicscriptures.github.io/upanishads/prashna/33/) | Question 3, mantra 4. Use records 1–67 to read the whole text, or jump by question in the [Prashna reader](https://vedicscriptures.github.io/docs/upanishads/prashna/). |
 
-The three Devanagari transcriptions are by Sanskrit Wikisource contributors and licensed under CC BY-SA 4.0. The dataset README lists each edition, revision and transformation. [Upanishads sources and license](https://github.com/vedicscriptures/upanishads#source-and-license)
+The four Devanagari transcriptions are by Sanskrit Wikisource contributors and licensed under CC BY-SA 4.0. Prashna uses [revision 400463](https://sa.wikisource.org/w/index.php?oldid=400463). The dataset README documents each edition and its numbering. [Upanishads sources and license](https://github.com/vedicscriptures/upanishads#source-and-license)
 
 ## Rigveda API
 
