@@ -19,10 +19,10 @@ def write_index(directory, data):
         output.write("\n")
 
 
-def numbered(records, label):
+def numbered(records, label, start=1):
     if not isinstance(records, list) or not records:
         raise ValueError(f"Expected a nonempty list of {label}")
-    for number, record in enumerate(records, start=1):
+    for number, record in enumerate(records, start=start):
         if type(record["number"]) is not int or record["number"] != number:
             raise ValueError(f"Expected {label} number {number}")
         yield number, record

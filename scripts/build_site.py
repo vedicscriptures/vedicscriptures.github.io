@@ -8,6 +8,7 @@ from pathlib import Path
 
 from build_api import build_api
 from build_rigveda import build_rigveda
+from build_samaveda import build_samaveda
 from build_upanishads import build_upanishads
 from build_yajurveda import build_yajurveda
 
@@ -33,13 +34,14 @@ class SearchText(HTMLParser):
             self.words.extend(data.split())
 
 
-def build_site(dataset, upanishads, rigveda, yajurveda):
+def build_site(dataset, upanishads, rigveda, yajurveda, samaveda):
     root = Path(__file__).resolve().parents[1]
     output = root / "dist"
     build_api(dataset, output)
     build_upanishads(upanishads, output / "upanishads")
     build_rigveda(rigveda, output / "rigveda")
     build_yajurveda(yajurveda, output / "yajurveda")
+    build_samaveda(samaveda, output / "samaveda")
     shutil.copytree(root / "public", output, dirs_exist_ok=True)
     for name in ("LICENSE", "CODE_OF_CONDUCT.md"):
         shutil.copyfile(root / name, output / name)
@@ -63,9 +65,11 @@ if __name__ == "__main__":
     parser.add_argument("--upanishads", type=Path, help="Upanishads checkout (defaults to a sibling of the Gita checkout)")
     parser.add_argument("--rigveda", type=Path, help="Rigveda checkout (defaults to a sibling of the Gita checkout)")
     parser.add_argument("--yajurveda", type=Path, help="Yajurveda checkout (defaults to a sibling of the Gita checkout)")
+    parser.add_argument("--samaveda", type=Path, help="Samaveda checkout (defaults to a sibling of the Gita checkout)")
     args = parser.parse_args()
     siblings = args.dataset.resolve().parent
     build_site(
         args.dataset, args.upanishads or siblings / "upanishads",
         args.rigveda or siblings / "rigveda", args.yajurveda or siblings / "yajurveda",
+        args.samaveda or siblings / "samaveda",
     )

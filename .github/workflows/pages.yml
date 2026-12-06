@@ -56,8 +56,16 @@ jobs:
           path: yajurveda
           persist-credentials: false
 
+      - name: Check out the Samaveda dataset
+        uses: actions/checkout@v6
+        with:
+          repository: vedicscriptures/samaveda
+          ref: main
+          path: samaveda
+          persist-credentials: false
+
       - name: Assemble the static website and APIs
-        run: python3 website/scripts/build_site.py dataset --upanishads upanishads --rigveda rigveda --yajurveda yajurveda
+        run: python3 website/scripts/build_site.py dataset --upanishads upanishads --rigveda rigveda --yajurveda yajurveda --samaveda samaveda
 
       - name: Verify published files
         working-directory: website/dist
@@ -69,7 +77,10 @@ jobs:
                       rigveda/index.json rigveda/1/index.json rigveda/1/1/index.json \
                       rigveda/1/1/1/index.json rigveda/10/191/4/index.json \
                       yajurveda/index.json yajurveda/madhyandina/index.json yajurveda/madhyandina/1/index.json \
-                      yajurveda/madhyandina/1/1/index.json yajurveda/madhyandina/40/17/index.json; do
+                      yajurveda/madhyandina/1/1/index.json yajurveda/madhyandina/40/17/index.json \
+                      samaveda/index.json samaveda/kauthuma/index.json samaveda/kauthuma/purvarchika/index.json \
+                      samaveda/kauthuma/purvarchika/1/index.json samaveda/kauthuma/uttararchika/index.json \
+                      samaveda/kauthuma/uttararchika/651/index.json samaveda/kauthuma/uttararchika/1875/index.json; do
             test -s "$file"
           done
 
