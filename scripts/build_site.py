@@ -7,6 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from build_api import build_api
+from build_library import build_library
 from build_atharvaveda import build_atharvaveda
 from build_rigveda import build_rigveda
 from build_samaveda import build_samaveda
@@ -48,8 +49,12 @@ def build_site(dataset, upanishads, rigveda, yajurveda, samaveda, atharvaveda):
     for name in ("LICENSE", "CODE_OF_CONDUCT.md"):
         shutil.copyfile(root / name, output / name)
 
+    docs = output / "docs"
+    if docs.exists():
+        shutil.rmtree(docs)
+    library = build_library(output)
     pages = [
-        ("Bhagavad Gita API", "index.html", "/"),
+        ("Vedic Scriptures Library", "index.html", "/"),
         ("Privacy Policy", "privacy-policy.html", "/privacy-policy.html"),
         ("Terms & Conditions", "terms-and-conditions.html", "/terms-and-conditions.html"),
     ]
@@ -58,7 +63,12 @@ def build_site(dataset, upanishads, rigveda, yajurveda, samaveda, atharvaveda):
         text = SearchText()
         text.feed((output / filename).read_text(encoding="utf-8"))
         index.append({"title": title, "url": url, "content": " ".join(text.words)})
+    index.extend(sorted(library, key=lambda entry: entry["url"].count("/")))
     (output / "data.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    locations = "\n".join(f'  <url><loc>https://vedicscriptures.github.io{entry["url"]}</loc></url>' for entry in index)
+    (output / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + locations + '\n</urlset>\n', encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,18 @@
-<div align="center"><h1>Bhagavad Gita API</h1></div>
+<div align="center"><h1>Vedic Scriptures APIs</h1></div>
 <p align="center"><img alt="Bhagavad Gita API" src="https://repository-images.githubusercontent.com/314205765/0bb18d80-2b22-11eb-8f6f-ccf20c0c2679" width="400vw"/></p>
+
+## Scripture library
+
+The [library homepage](https://vedicscriptures.github.io/) links to six collections. Each collection has endpoint documentation, links to public JSON and reading pages for its chapters, hymns or works. All endpoints accept HTTPS GET requests without an API key.
+
+| Collection | Documentation and reader |
+| --- | --- |
+| Bhagavad Gita | [Chapters, verses and translations](https://vedicscriptures.github.io/docs/bhagavad-gita/) |
+| Upanishads | [Isha, Kena and Katha](https://vedicscriptures.github.io/docs/upanishads/) |
+| Rigveda | [Mandalas and suktas](https://vedicscriptures.github.io/docs/rigveda/) |
+| Yajurveda | [Madhyandina adhyayas](https://vedicscriptures.github.io/docs/yajurveda/) |
+| Samaveda | [Kauthuma archikas](https://vedicscriptures.github.io/docs/samaveda/) |
+| Atharvaveda | [Shaunaka kandas and suktas](https://vedicscriptures.github.io/docs/atharvaveda/) |
 
 ## 🚀 API Reference
 

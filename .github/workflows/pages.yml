@@ -79,7 +79,9 @@ jobs:
         working-directory: website/dist
         run: |
           for file in index.html 404.html search.html data.json privacy-policy.html terms-and-conditions.html \
-                      assets/site.css assets/playground.js assets/images/kurukshetra.webp \
+                      assets/site.css assets/library.css assets/reader.js assets/playground.js assets/images/riverside-school.webp \
+                      docs/bhagavad-gita/18/index.html docs/upanishads/katha/index.html docs/rigveda/10/191/index.html \
+                      docs/yajurveda/40/index.html docs/samaveda/uttararchika/651/index.html docs/atharvaveda/20/143/index.html \
                       chapters/index.json chapter/1/index.json slok/index.html slok/1/1/index.json \
                       upanishads/index.json upanishads/isha/index.json upanishads/isha/18/index.json \
                       upanishads/kena/index.json upanishads/kena/1/index.json upanishads/kena/35/index.json \
