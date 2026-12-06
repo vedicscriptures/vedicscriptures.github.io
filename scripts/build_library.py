@@ -12,7 +12,7 @@ TEMPLATE = Template(Path(__file__).with_name("library_page.html").read_text(enco
 BASE = "https://vedicscriptures.github.io"
 COLLECTIONS = {
     "bhagavad-gita": ("Bhagavad Gita", "श्रीमद्भगवद्गीता", "गी", "clay", "Sanskrit verses with transliterations, translations and commentaries.", "bhagavad-gita"),
-    "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read the Isha, Kena, Katha, Prashna and Mundaka Upanishads in Sanskrit, with their invocations and traditional divisions.", "upanishads"),
+    "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read the Isha, Kena, Katha, Prashna, Mundaka and Mandukya Upanishads in Sanskrit, with their invocations and traditional divisions.", "upanishads"),
     "rigveda": ("Rigveda", "ऋग्वेदः", "ऋ", "pine", "The accented Sanskrit Samhita arranged by mandala, sukta and mantra.", "rigveda"),
     "yajurveda": ("Yajurveda", "यजुर्वेदः", "य", "ochre", "The Madhyandina recension of the Shukla Yajurveda, arranged by adhyaya.", "yajurveda/madhyandina"),
     "samaveda": ("Samaveda", "सामवेदः", "सा", "teal", "The Kauthuma recension in Devanagari with Sama accents, arranged in two archikas.", "samaveda/kauthuma"),

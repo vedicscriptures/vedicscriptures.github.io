@@ -93,6 +93,8 @@ jobs:
                       upanishads/prashna/1/index.json upanishads/prashna/33/index.json upanishads/prashna/67/index.json \
                       docs/upanishads/mundaka/index.html upanishads/mundaka/index.json \
                       upanishads/mundaka/1/index.json upanishads/mundaka/39/index.json upanishads/mundaka/64/index.json \
+                      docs/upanishads/mandukya/index.html upanishads/mandukya/index.json \
+                      upanishads/mandukya/1/index.json upanishads/mandukya/12/index.json \
                       rigveda/index.json rigveda/1/index.json rigveda/1/1/index.json \
                       rigveda/1/1/1/index.json rigveda/10/191/4/index.json \
                       yajurveda/index.json yajurveda/madhyandina/index.json yajurveda/madhyandina/1/index.json \
@@ -108,6 +110,16 @@ jobs:
           cmp bhagavad-gita/index.json chapters/index.json
           cmp bhagavad-gita/1/index.json chapter/1/index.json
           cmp bhagavad-gita/1/1/index.json slok/1/1/index.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          works = json.loads(Path("upanishads/index.json").read_bytes())
+          choices = json.loads(Path("assets/playground-index.json").read_bytes())["upanishads"]["choices"]
+          assert list(choices["upanishads"].items()) == [(w["id"], w["title"]) for w in works]
+          for work in works:
+              assert choices["upanishads/" + work["id"]] == {"first": 1, "last": work["mantra_count"]}
+          PY
           if grep -rEl --include='index.json' '^[[:space:]]*"sources?"[[:space:]]*:' .; then
             echo "Edition sources belong in the dataset READMEs."
             exit 1
