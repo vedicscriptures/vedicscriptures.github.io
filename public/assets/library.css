@@ -40,3 +40,7 @@
 @media(prefers-reduced-motion:reduce) { .collection-card { transition:none; } }
 .schema-guide { margin-top:30px; padding-top:18px; border-top:1px solid var(--rule); }.schema-guide p { max-width:74ch; overflow-wrap:anywhere; }
 .page-body .jump { margin:0 0 18px; padding:0; border:0; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }.jump input,.jump button { border:1px solid #b6ad98; background:#fffdf7; border-radius:3px; }.jump button { color:#fff; background:#435a46; border-color:#435a46; }
+
+.chapter-index details { border-bottom:1px solid var(--rule); }
+.chapter-index summary { padding:10px 0; cursor:pointer; font-weight:700; }
+.chapter-index .section-grid { margin-bottom:12px; }

@@ -100,6 +100,8 @@ jobs:
                       upanishads/taittiriya/22/index.json upanishads/taittiriya/31/index.json \
                       docs/upanishads/aitareya/index.html upanishads/aitareya/index.json \
                       upanishads/aitareya/1/index.json upanishads/aitareya/24/index.json upanishads/aitareya/33/index.json \
+                      docs/upanishads/chandogya/index.html upanishads/chandogya/index.json \
+                      upanishads/chandogya/1/index.json upanishads/chandogya/493/index.json upanishads/chandogya/631/index.json \
                       rigveda/index.json rigveda/1/index.json rigveda/1/1/index.json \
                       rigveda/1/1/1/index.json rigveda/10/191/4/index.json \
                       yajurveda/index.json yajurveda/madhyandina/index.json yajurveda/madhyandina/1/index.json \

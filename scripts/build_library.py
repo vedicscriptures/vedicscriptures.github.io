@@ -12,7 +12,7 @@ TEMPLATE = Template(Path(__file__).with_name("library_page.html").read_text(enco
 BASE = "https://vedicscriptures.github.io"
 COLLECTIONS = {
     "bhagavad-gita": ("Bhagavad Gita", "श्रीमद्भगवद्गीता", "गी", "clay", "Sanskrit verses with transliterations, translations and commentaries.", "bhagavad-gita"),
-    "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read the Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya and Aitareya Upanishads in Sanskrit, with their invocations and traditional divisions.", "upanishads"),
+    "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read the Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya and Chandogya Upanishads in Sanskrit, with their invocations and traditional divisions.", "upanishads"),
     "rigveda": ("Rigveda", "ऋग्वेदः", "ऋ", "pine", "The accented Sanskrit Samhita arranged by mandala, sukta and mantra.", "rigveda"),
     "yajurveda": ("Yajurveda", "यजुर्वेदः", "य", "ochre", "The Madhyandina recension of the Shukla Yajurveda, arranged by adhyaya.", "yajurveda/madhyandina"),
     "samaveda": ("Samaveda", "सामवेदः", "सा", "teal", "The Kauthuma recension in Devanagari with Sama accents, arranged in two archikas.", "samaveda/kauthuma"),
@@ -31,7 +31,7 @@ EXAMPLES = {
 
 FIELDS = {
     "bhagavad-gita": "Use the chapter and verse numbers in /bhagavad-gita/{chapter}/{verse}/. The slok field contains Sanskrit and transliteration gives the Roman text. Author entries contain translations and commentaries. Each chapter has a closing colophon after its numbered verses.",
-    "upanishads": "Use /upanishads/{work}/{number}/ with a work identifier from the catalog. Each record includes number and text. Kena adds the khanda, Katha the adhyaya and valli, Prashna the question, and Mundaka the mundaka and khanda. Taittiriya gives a complete anuvaka with its valli and anuvaka numbers. Aitareya gives the adhyaya and chapter-local number for every mantra, with khanda numbers in its first adhyaya.",
+    "upanishads": "Use /upanishads/{work}/{number}/ with a work identifier from the catalog. Each record includes number and text. Kena adds the khanda, Katha the adhyaya and valli, Prashna the question, and Mundaka the mundaka and khanda. Taittiriya gives a complete anuvaka with its valli and anuvaka numbers. Aitareya gives the adhyaya and chapter-local number for every mantra, with khanda numbers in its first adhyaya. Chandogya includes chapter, khanda and local numbers for every passage.",
     "rigveda": "Use /rigveda/{mandala}/{sukta}/{mantra}/. Numbers start at 1 within each parent. A sukta returns its ordered mantras. Each mantra includes its number and accented Sanskrit text.",
     "yajurveda": "Use /yajurveda/madhyandina/{adhyaya}/{mantra}/. The edition index gives the count for each adhyaya. A mantra returns its number and Sanskrit text, with an editorial note where applicable.",
     "samaveda": "Use /samaveda/kauthuma/{archika}/{number}/. Purvarchika uses numbers 1–650 and Uttararchika uses 651–1875. Uttararchika also reports the printed group-local number.",
@@ -50,7 +50,17 @@ def folio(mark):
 def grid(title, links):
     items = "".join(f'<a class="section-link" href="{escape(url)}"><strong>{escape(label)}</strong>'
                     f'<small>{escape(detail)}</small></a>' for url, label, detail in links)
-    return f'<h2>{escape(title)}</h2><div class="section-grid">{items}</div>'
+    heading = f'<h2>{escape(title)}</h2>' if title else ''
+    return f'{heading}<div class="section-grid">{items}</div>'
+
+
+def section_range_links(sections, first=1):
+    links = []
+    for section in sections:
+        last = first + section["mantra_count"] - 1
+        links.append((f"#verse-{first}", section["name"], f"Records {first}–{last}"))
+        first = last + 1
+    return links
 
 
 def jump(first, last):
@@ -208,6 +218,15 @@ def upanishads(c):
         if "mundakas" in meta:
             heading = "Khandas"
             sections = [khanda for mundaka in meta["mundakas"] for khanda in mundaka["khandas"]]
+        elif meta.get("adhyayas") and all("khandas" in chapter for chapter in meta["adhyayas"]):
+            body += '<nav class="chapter-index" aria-label="Adhyayas and khandas"><h2>Adhyayas and khandas</h2>'
+            first = 1
+            for chapter in meta["adhyayas"]:
+                label = f'Adhyaya {chapter["number"]} · {len(chapter["khandas"])} khandas'
+                body += (f'<details><summary>{label}</summary>'
+                         + grid(None, section_range_links(chapter["khandas"], first)) + '</details>')
+                first += chapter["mantra_count"]
+            body += '</nav>'
         elif any("khandas" in chapter for chapter in meta.get("adhyayas", [])):
             heading = "Adhyayas and khandas"
             sections = [section for chapter in meta["adhyayas"] for section in chapter.get("khandas", [chapter])]
@@ -216,13 +235,7 @@ def upanishads(c):
         elif "prashnas" in meta:
             heading, sections = "Questions", meta["prashnas"]
         if sections:
-            first = 1
-            section_links = []
-            for section in sections:
-                size = section["mantra_count"]
-                section_links.append((f"#verse-{first}", section["name"], f"Records {first}–{first + size - 1}"))
-                first += size
-            body += grid(heading, section_links)
+            body += grid(heading, section_range_links(sections))
         prayers = [("Opening invocation", meta.get("opening_invocation"))]
         prayers.extend((f'Valli {v["number"]} opening invocation', v["opening_invocation"])
                        for v in meta.get("vallis", []) if "opening_invocation" in v)
