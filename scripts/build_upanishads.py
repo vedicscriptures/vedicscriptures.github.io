@@ -48,6 +48,8 @@ def validate_adhyayas(chapters, mantras, path):
     for chapter in chapters:
         end = start + chapter["mantra_count"]
         rows = mantras[start:end]
+        if "brahmanas" in chapter:
+            validate_sections(chapter["brahmanas"], "brahmana", rows, path)
         if "khandas" in chapter:
             validate_sections(chapter["khandas"], "khanda", rows, path)
         elif any("khanda" in row or "number_in_khanda" in row for row in rows):

@@ -124,7 +124,13 @@ jobs:
           works = json.loads(Path("upanishads/index.json").read_bytes())
           choices = json.loads(Path("assets/playground-index.json").read_bytes())["upanishads"]["choices"]
           assert list(choices["upanishads"].items()) == [(w["id"], w["title"]) for w in works]
+          assert len(works) == 108 and works[-1]["id"] == "muktika"
           for work in works:
+              slug = work["id"]
+              assert Path(f"docs/upanishads/{slug}/index.html").is_file()
+              for n in (1, work["mantra_count"]):
+                  row = json.loads(Path(f"upanishads/{slug}/{n}/index.json").read_bytes())
+                  assert row["work"] == slug and row["number"] == n and row["text"].strip()
               options = choices["upanishads/" + work["id"]]
               assert (options["first"], options["last"]) == (1, work["mantra_count"])
           assert choices["upanishads/taittiriya"]["unitLabel"] == "Anuvaka"

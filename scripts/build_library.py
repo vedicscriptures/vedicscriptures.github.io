@@ -12,7 +12,7 @@ TEMPLATE = Template(Path(__file__).with_name("library_page.html").read_text(enco
 BASE = "https://vedicscriptures.github.io"
 COLLECTIONS = {
     "bhagavad-gita": ("Bhagavad Gita", "श्रीमद्भगवद्गीता", "गी", "clay", "Sanskrit verses with transliterations, translations and commentaries.", "bhagavad-gita"),
-    "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read the Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya and Chandogya Upanishads in Sanskrit, with their invocations and traditional divisions.", "upanishads"),
+    "upanishads": ("Upanishads", "उपनिषदः", "उ", "indigo", "Read all 108 Upanishads in the Muktika catalogue, from Isha to Muktika, in Sanskrit.", "upanishads"),
     "rigveda": ("Rigveda", "ऋग्वेदः", "ऋ", "pine", "The accented Sanskrit Samhita arranged by mandala, sukta and mantra.", "rigveda"),
     "yajurveda": ("Yajurveda", "यजुर्वेदः", "य", "ochre", "The Madhyandina recension of the Shukla Yajurveda, arranged by adhyaya.", "yajurveda/madhyandina"),
     "samaveda": ("Samaveda", "सामवेदः", "सा", "teal", "The Kauthuma recension in Devanagari with Sama accents, arranged in two archikas.", "samaveda/kauthuma"),
@@ -31,7 +31,7 @@ EXAMPLES = {
 
 FIELDS = {
     "bhagavad-gita": "Use the chapter and verse numbers in /bhagavad-gita/{chapter}/{verse}/. The slok field contains Sanskrit and transliteration gives the Roman text. Author entries contain translations and commentaries. Each chapter has a closing colophon after its numbered verses.",
-    "upanishads": "Use /upanishads/{work}/{number}/ with a work identifier from the catalog. Each record includes number and text. Kena adds the khanda, Katha the adhyaya and valli, Prashna the question, and Mundaka the mundaka and khanda. Taittiriya gives a complete anuvaka with its valli and anuvaka numbers. Aitareya gives the adhyaya and chapter-local number for every mantra, with khanda numbers in its first adhyaya. Chandogya includes chapter, khanda and local numbers for every passage.",
+    "upanishads": "Use /upanishads/{work}/{number}/ with a work identifier from the catalog. Each record includes number and text. Kena adds the khanda, Katha the adhyaya and valli, Prashna the question, and Mundaka the mundaka and khanda. Taittiriya gives a complete anuvaka with its valli and anuvaka numbers. Aitareya gives the adhyaya and chapter-local number for every mantra, with khanda numbers in its first adhyaya. Chandogya includes chapter and khanda numbers. Brihadaranyaka includes chapter and brahmana numbers. Check record_unit and numbering_note in the work metadata for the unit used by each edition.",
     "rigveda": "Use /rigveda/{mandala}/{sukta}/{mantra}/. Numbers start at 1 within each parent. A sukta returns its ordered mantras. Each mantra includes its number and accented Sanskrit text.",
     "yajurveda": "Use /yajurveda/madhyandina/{adhyaya}/{mantra}/. The edition index gives the count for each adhyaya. A mantra returns its number and Sanskrit text, with an editorial note where applicable.",
     "samaveda": "Use /samaveda/kauthuma/{archika}/{number}/. Purvarchika uses numbers 1–650 and Uttararchika uses 651–1875. Uttararchika also reports the printed group-local number.",
@@ -69,7 +69,7 @@ def jump(first, last):
             '<button type="submit">Go</button></form>')
 
 
-def verses(rows, raw_prefix, *, gita=False):
+def verses(rows, raw_prefix, *, gita=False, unit="mantra"):
     html = []
     last_group = None
     for row in rows:
@@ -82,6 +82,9 @@ def verses(rows, raw_prefix, *, gita=False):
             elif "adhyaya" in row:
                 group = f'Adhyaya {row["adhyaya"]} · {group}'
             local = row["number_in_khanda"]
+        elif "brahmana" in row:
+            group = f'Adhyaya {row["adhyaya"]} · Brahmana {row["brahmana"]}'
+            local = row["number_in_brahmana"]
         elif "anuvaka" in row:
             group = f'Valli {row["valli"]}'
             local = row["anuvaka"]
@@ -97,7 +100,7 @@ def verses(rows, raw_prefix, *, gita=False):
         if group != last_group:
             html.append(f'<h3 class="reader-section">{group}</h3>')
             last_group = group
-        label = f'Verse {number}' if gita else f'Mantra {number}'
+        label = f'Verse {number}' if gita else f'{unit.capitalize()} {number}'
         if row.get("kind") == "peace_invocation":
             label = f'Record {number} · Peace invocation'
         elif gita and row.get("_closing"):
@@ -105,7 +108,7 @@ def verses(rows, raw_prefix, *, gita=False):
         elif "anuvaka" in row:
             label = f'Record {number} · {group}, anuvaka {local}'
         elif group:
-            label += f' · {group}, mantra {local}'
+            label += f' · {group}, {unit} {local}'
         text = row["slok"] if gita else row["text"]
         raw_path = f'/{raw_prefix}/{number}/'
         raw = link(raw_path if gita else raw_path + 'index.json', 'JSON ↗')
@@ -204,7 +207,7 @@ def upanishads(c):
     works = c.read(c.root)
     c.choices[c.root] = {work["id"]: work["title"] for work in works}
     links = []
-    for work in works:
+    for position, work in enumerate(works, 1):
         slug, title, count = work["id"], work["title"], work["mantra_count"]
         raw = f'upanishads/{slug}'
         c.number_choices(raw, 1, count)
@@ -212,24 +215,32 @@ def upanishads(c):
         if "record_unit" in meta:
             c.choices[raw]["unitLabel"] = meta["record_unit"].capitalize()
         rows = [c.read(f'{raw}/{n}') for n in range(1, count + 1)]
-        links.append((c.base + slug + '/', title, f'{count} numbered records'))
+        links.append((c.base + slug + '/', title, f'{position}. {meta["veda"]} · {count} records'))
         body = f'<h2 lang="sa">{escape(work["name"])}</h2>'
         sections = []
+        chapters = meta.get("adhyayas", [])
+        division = next((key for key in ("brahmanas", "khandas")
+                         if chapters and all(key in ch for ch in chapters)), None)
+        if "parts" in meta:
+            body += grid("Parts", [(f'#verse-{part["first"]}', part["name"],
+                                    f'Records {part["first"]}–{part["last"]}') for part in meta["parts"]])
         if "mundakas" in meta:
             heading = "Khandas"
             sections = [khanda for mundaka in meta["mundakas"] for khanda in mundaka["khandas"]]
-        elif meta.get("adhyayas") and all("khandas" in chapter for chapter in meta["adhyayas"]):
-            body += '<nav class="chapter-index" aria-label="Adhyayas and khandas"><h2>Adhyayas and khandas</h2>'
+        elif division:
+            body += f'<nav class="chapter-index" aria-label="Adhyayas and {division}"><h2>Adhyayas and {division}</h2>'
             first = 1
             for chapter in meta["adhyayas"]:
-                label = f'Adhyaya {chapter["number"]} · {len(chapter["khandas"])} khandas'
+                label = f'Adhyaya {chapter["number"]} · {len(chapter[division])} {division}'
                 body += (f'<details><summary>{label}</summary>'
-                         + grid(None, section_range_links(chapter["khandas"], first)) + '</details>')
+                         + grid(None, section_range_links(chapter[division], first)) + '</details>')
                 first += chapter["mantra_count"]
             body += '</nav>'
         elif any("khandas" in chapter for chapter in meta.get("adhyayas", [])):
             heading = "Adhyayas and khandas"
             sections = [section for chapter in meta["adhyayas"] for section in chapter.get("khandas", [chapter])]
+        elif chapters and all("vallis" not in ch for ch in chapters):
+            heading, sections = "Adhyayas", chapters
         elif "vallis" in meta:
             heading, sections = "Vallis", meta["vallis"]
         elif "prashnas" in meta:
@@ -244,7 +255,7 @@ def upanishads(c):
             if text:
                 body += f'<details class="invocation"><summary>{label}</summary><p class="sanskrit-text" lang="sa">{escape(text)}</p></details>'
         summary = f'{meta["veda"]} · {count} numbered records. ' + meta.get("numbering_note", "")
-        c.publish(slug + '/', title, summary.strip(), body + verses(rows, raw), raw, bounds=(1, count))
+        c.publish(slug + '/', title, summary.strip(), body + verses(rows, raw, unit=meta.get("record_unit", "mantra")), raw, bounds=(1, count))
     c.landing(f'{len(works)} works · {sum(w["mantra_count"] for w in works)} records', "Works", links)
 
 
