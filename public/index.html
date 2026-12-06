@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/images/favicon-32x32.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/library.css">
-  <script defer src="assets/playground.js"></script>
+  <script defer src="assets/playground.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,21 +39,20 @@
     </section>
     <section class="wrap playground" id="playground" aria-labelledby="play-title">
       <div class="play-controls">
-        <h2 id="play-title">Gita playground</h2>
-        <p>Choose a chapter or verse to inspect a live response from the Bhagavad Gita API.</p>
+        <h2 id="play-title">API playground</h2>
+        <p>Choose a collection and endpoint to explore its live JSON response.</p>
         <form id="request-form">
-          <label for="endpoint">Endpoint</label>
-          <select id="endpoint"><option value="slok">Verse</option><option value="chapters">All chapters</option><option value="chapter">Chapter</option></select>
           <div class="params">
-            <div id="chapter-field"><label for="chapter">Chapter <code>:ch</code></label><select id="chapter"></select></div>
-            <div id="verse-field"><label for="verse">Verse <code>:sl</code></label><select id="verse"></select></div>
+            <div><label for="api">API</label><select id="api" disabled></select></div>
+            <div><label for="endpoint">Endpoint</label><select id="endpoint" disabled></select></div>
           </div>
+          <div class="params" id="parameters"></div>
           <button class="primary" id="run" type="submit">Run request <span aria-hidden="true">→</span></button>
         </form>
-        <noscript><p>Open a JSON example directly:</p><ul>
-          <li><a href="bhagavad-gita/1/1/">Verse 1 of chapter 1</a></li>
-          <li><a href="bhagavad-gita/">All chapters</a></li>
-          <li><a href="bhagavad-gita/1/">Chapter 1</a></li>
+        <noscript><p>Open an API directly</p><ul>
+          <li><a href="bhagavad-gita/">Bhagavad Gita</a></li><li><a href="upanishads/">Upanishads</a></li>
+          <li><a href="rigveda/">Rigveda</a></li><li><a href="yajurveda/">Yajurveda</a></li>
+          <li><a href="samaveda/">Samaveda</a></li><li><a href="atharvaveda/">Atharvaveda</a></li>
         </ul></noscript>
       </div>
       <div class="console">

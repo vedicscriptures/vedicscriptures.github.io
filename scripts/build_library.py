@@ -1,5 +1,6 @@
 """Generate the HTML library from the published JSON without shadowing API routes."""
 
+import json
 from html import escape
 from pathlib import Path
 from string import Template
@@ -104,6 +105,15 @@ class Collection:
         self.name, self.sa, self.mark, self.color, self.description, self.root = COLLECTIONS[slug]
         self.base = f"/docs/{slug}/"
         self.counts = ""
+        # Each parent URL lists its valid next path segments for the playground.
+        self.choices = {}
+        if self.root != slug:
+            self.choices[slug] = {row["id"]: row["title"] for row in self.read(slug)["editions"]}
+
+    def number_choices(self, path, first, last, last_label=None):
+        self.choices[path] = {"first": first, "last": last}
+        if last_label:
+            self.choices[path]["lastLabel"] = last_label
 
     def read(self, path):
         return read_record(self.output / path / "index.json")
@@ -127,13 +137,13 @@ class Collection:
         tools += (f'<details><summary>JavaScript example</summary><pre><code>const response = await fetch(\n'
                   f'  "{BASE}/{example}/"\n);\nconst data = await response.json();</code></pre></details>')
         tools += link(f'https://github.com/vedicscriptures/{self.slug}', 'Dataset & license ↗', 'dataset-link')
-        if self.slug == "bhagavad-gita":
-            tools += link('/#playground', 'Playground →', 'dataset-link')
+        playground = f'/?resource={raw}#playground'
+        tools += link(playground, 'Open in playground →', 'dataset-link')
         if bounds:
             content = jump(*bounds) + content
         subtitle = self.sa if not path else self.name
         page_title = f'{self.name} API' if not path else f'{title} · {self.name}'
-        html = TEMPLATE.substitute(page_title=escape(page_title), description=escape(summary), url=url,
+        html = TEMPLATE.substitute(page_title=escape(page_title), description=escape(summary), url=url, playground=escape(playground),
                                    breadcrumbs=crumbs, color=self.color, cover=folio(self.mark),
                                    subtitle=escape(subtitle), heading=escape(title), summary=escape(summary),
                                    content=content, tools=tools)
@@ -155,9 +165,11 @@ class Collection:
 
 def gita(c):
     chapters = c.read(c.root)
+    c.choices[c.root] = {ch["chapter_number"]: f'{ch["chapter_number"]} · {ch["translation"]}' for ch in chapters}
     links = []
     for ch in chapters:
         n, count = ch["chapter_number"], ch["verses_count"]
+        c.number_choices(f'{c.root}/{n}', 1, count + 1, "Colophon")
         title = f'Chapter {n} · {ch["translation"]}'
         links.append((f'{c.base}{n}/', f'Chapter {n}', f'{ch["translation"]} · {count} verses'))
         rows = [c.read(f'{c.root}/{n}/{v}') for v in range(1, count + 2)]
@@ -170,10 +182,12 @@ def gita(c):
 
 def upanishads(c):
     works = c.read(c.root)
+    c.choices[c.root] = {work["id"]: work["title"] for work in works}
     links = []
     for work in works:
         slug, title, count = work["id"], work["title"], work["mantra_count"]
         raw = f'upanishads/{slug}'
+        c.number_choices(raw, 1, count)
         meta = c.read(raw)
         rows = [c.read(f'{raw}/{n}') for n in range(1, count + 1)]
         links.append((c.base + slug + '/', title, f'{count} numbered records'))
@@ -202,11 +216,13 @@ def upanishads(c):
 
 def hymns(c, unit, index_key):
     edition = c.read(c.root)
+    c.number_choices(c.root, 1, len(edition[index_key]))
     books = []
     for book in edition[index_key]:
         n = book["number"]
         title = f'{unit} {n}'
         raw = f'{c.root}/{n}'
+        c.number_choices(raw, 1, book["sukta_count"])
         url = f'{c.base}{n}/'
         books.append((url, title, f'{book["sukta_count"]} suktas · {book["mantra_count"]:,} mantras'))
         items = []
@@ -214,6 +230,7 @@ def hymns(c, unit, index_key):
             h = hymn["number"]
             sr = f'{raw}/{h}'
             rows = c.read(sr)["mantras"]
+            c.number_choices(sr, 1, len(rows))
             items.append((f'{url}{h}/', f'Sukta {h}', f'{len(rows)} mantras'))
             c.publish(f'{n}/{h}/', f'{title} · Sukta {h}', f'{len(rows)} Sanskrit mantras.',
                       verses(rows, sr), sr, parents=[(url, title)], bounds=(1, len(rows)))
@@ -224,10 +241,12 @@ def hymns(c, unit, index_key):
 
 def yajurveda(c):
     edition = c.read(c.root)
+    c.number_choices(c.root, 1, len(edition["chapters"]))
     chapters = []
     for ch in edition["chapters"]:
         n, count = ch["number"], ch["mantra_count"]
         raw = f'{c.root}/{n}'
+        c.number_choices(raw, 1, count)
         title = f'Adhyaya {n}'
         chapters.append((f'{c.base}{n}/', title, f'{count} mantras'))
         c.publish(f'{n}/', title, f'Madhyandina · {count} mantras.', verses(c.read(raw)["mantras"], raw),
@@ -237,11 +256,13 @@ def yajurveda(c):
 
 def samaveda(c):
     edition = c.read(c.root)
+    c.choices[c.root] = {part["id"]: part["id"].title() for part in edition["parts"]}
     parts = []
     for part in edition["parts"]:
         slug = part["id"]
         name = slug.title()
         raw = f'{c.root}/{slug}'
+        c.number_choices(raw, part["first_mantra"], part["last_mantra"])
         url = f'{c.base}{slug}/'
         rows = c.read(raw)["mantras"]
         parts.append((url, name, f'{len(rows):,} mantras'))
@@ -260,6 +281,7 @@ def samaveda(c):
 
 def build_library(output):
     pages, cards = [], []
+    playground = {}
     for slug in COLLECTIONS:
         collection = Collection(slug, output, pages)
         if slug == "rigveda":
@@ -270,6 +292,12 @@ def build_library(output):
             {"bhagavad-gita": gita, "upanishads": upanishads, "samaveda": samaveda,
              "yajurveda": yajurveda}[slug](collection)
         cards.append(collection.card())
+        playground[slug] = {
+            "name": collection.name, "endpoints": [label for label, _ in EXAMPLES[slug]],
+            "choices": collection.choices,
+        }
+    (output / "assets" / "playground-index.json").write_text(
+        json.dumps(playground, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     home = output / "index.html"
     template = home.read_text(encoding="utf-8")
     home.write_text(template.replace("<!-- collection-cards -->", "\n".join(cards)), encoding="utf-8")

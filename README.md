@@ -5,6 +5,8 @@
 
 The [library homepage](https://vedicscriptures.github.io/) links to six collections. Each collection has endpoint documentation, links to public JSON and reading pages for its chapters, hymns or works. All endpoints accept HTTPS GET requests without an API key.
 
+Choose an API and endpoint to run a request, inspect the JSON response or copy the JavaScript example in the [API playground](https://vedicscriptures.github.io/#playground).
+
 | Collection | Documentation and reader |
 | --- | --- |
 | Bhagavad Gita | [Chapters, verses and translations](https://vedicscriptures.github.io/docs/bhagavad-gita/) |

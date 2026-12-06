@@ -75,9 +75,9 @@ h2 { font-size: clamp(33px, 3vw, 43px); letter-spacing: -.045em; }
 label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 5px; }
 select, input { min-width: 0; background: #fffdf8; border: 1px solid #bdb5a5; border-radius: 3px; padding: 8px 10px; color: var(--ink); }
 select { width: 100%; }
-.params { display: flex; gap: 14px; margin: 14px 0; }
-.params > div { flex: 1; min-width: 0; }
-.params label code { font-weight: 400; }
+.params { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; margin: 14px 0; }
+.params:empty { display: none; }
+.params > div:only-child { grid-column: 1 / -1; }
 .console { border-radius: 6px; background: #242d28; color: #f4efdf; overflow: hidden; min-width: 0; }
 .request-line, .console-bar { display: flex; align-items: center; padding: 12px 19px; gap: 12px; border-bottom: 1px solid #465149; }
 .request-line a { font: 13px/1.5 var(--mono); overflow-wrap: anywhere; text-decoration: none; }
