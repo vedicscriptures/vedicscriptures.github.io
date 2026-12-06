@@ -24,7 +24,7 @@ def build_samaveda(dataset, output):
         part_dir = edition_dir / slug
         context = {
             "work": "samaveda", "edition": edition["id"], "part": slug, "language": edition["language"],
-            "script": edition["script"], "source": source,
+            "script": edition["script"],
         }
         for number, verse in numbered(records, slug, start=first):
             if not isinstance(verse["text"], str) or not verse["text"].strip():

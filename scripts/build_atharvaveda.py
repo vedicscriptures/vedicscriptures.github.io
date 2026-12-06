@@ -23,7 +23,7 @@ def build_atharvaveda(dataset, output):
         if type(book["number"]) is not int or book["number"] != kanda:
             raise ValueError(f"Incorrect kanda number in {path}")
         context = {"work": "atharvaveda", "edition": edition["id"], "language": edition["language"],
-                   "script": edition["script"], "kanda": kanda, "source": source}
+                   "script": edition["script"], "kanda": kanda}
         book_dir = edition_dir / str(kanda)
         total = 0
         for sukta, hymn in numbered(book["suktas"], f"sukta in {path}"):

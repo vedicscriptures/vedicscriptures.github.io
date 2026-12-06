@@ -218,12 +218,14 @@ fetch('https://vedicscriptures.github.io/chapter/1')
 | GET endpoint | Response |
 | --- | --- |
 | [/upanishads/](https://vedicscriptures.github.io/upanishads/) | List of available works |
-| [/upanishads/isha/](https://vedicscriptures.github.io/upanishads/isha/) | Isha Upanishad metadata, opening and closing invocations, source and license |
-| [/upanishads/isha/1/](https://vedicscriptures.github.io/upanishads/isha/1/) | One Sanskrit mantra with its attribution. Use a number from 1 to 18. |
-| [/upanishads/kena/](https://vedicscriptures.github.io/upanishads/kena/) | Kena Upanishad metadata, both invocations, the four khandas, source and license |
+| [/upanishads/isha/](https://vedicscriptures.github.io/upanishads/isha/) | Isha Upanishad metadata and both invocations |
+| [/upanishads/isha/1/](https://vedicscriptures.github.io/upanishads/isha/1/) | One Sanskrit mantra. Use a number from 1 to 18. |
+| [/upanishads/kena/](https://vedicscriptures.github.io/upanishads/kena/) | Kena Upanishad metadata, both invocations and the four khandas |
 | [/upanishads/kena/10/](https://vedicscriptures.github.io/upanishads/kena/10/) | First mantra of khanda 2. Use the continuous API number from 1 to 35. Each record includes `khanda` and `number_in_khanda`. |
+| [/upanishads/katha/](https://vedicscriptures.github.io/upanishads/katha/) | Both adhyayas, the six vallis, invocations and closing formula |
+| [/upanishads/katha/72/](https://vedicscriptures.github.io/upanishads/katha/72/) | First mantra of adhyaya 2, valli 1. Records 1–119 are the main text. Record 120 is the peace invocation numbered 2.3.19 in this edition. |
 
-The Upanishads texts and edition-specific licenses are maintained in [vedicscriptures/upanishads](https://github.com/vedicscriptures/upanishads).
+The three Devanagari transcriptions are by Sanskrit Wikisource contributors and licensed under CC BY-SA 4.0. The dataset README lists each edition, revision and transformation. [Upanishads sources and license](https://github.com/vedicscriptures/upanishads#source-and-license)
 
 ## Rigveda API
 
@@ -231,30 +233,30 @@ The [Rigveda dataset](https://github.com/vedicscriptures/rigveda#source-and-lice
 
 | GET endpoint | Response |
 | --- | --- |
-| [/rigveda/](https://vedicscriptures.github.io/rigveda/) | Sources, edition totals and mandala index |
+| [/rigveda/](https://vedicscriptures.github.io/rigveda/) | Edition totals and mandala index |
 | [/rigveda/1/](https://vedicscriptures.github.io/rigveda/1/) | Sukta index for mandala 1 with mantra counts |
-| [/rigveda/1/1/](https://vedicscriptures.github.io/rigveda/1/1/) | Sukta 1 with its full ordered text and source |
-| [/rigveda/1/1/1/](https://vedicscriptures.github.io/rigveda/1/1/1/) | A single Sanskrit mantra with its source and license |
+| [/rigveda/1/1/](https://vedicscriptures.github.io/rigveda/1/1/) | Sukta 1 with its full ordered text |
+| [/rigveda/1/1/1/](https://vedicscriptures.github.io/rigveda/1/1/1/) | A single Sanskrit mantra |
 
 ## Yajurveda API
 
-The [Yajurveda dataset](https://github.com/vedicscriptures/yajurveda#source-and-license) begins with the Madhyandina Vajasaneyi Samhita of the Shukla Yajurveda. It contains 40 chapters and 1,975 Sanskrit mantras. Each chapter and individual mantra identifies its Wikisource revision and CC BY-SA 4.0 license.
+The [Yajurveda dataset](https://github.com/vedicscriptures/yajurveda#source-and-license) begins with the Madhyandina Vajasaneyi Samhita of the Shukla Yajurveda. It contains 40 chapters and 1,975 Sanskrit mantras. The dataset README credits Sanskrit Wikisource contributors under CC BY-SA 4.0 and links the source revisions.
 
 | GET endpoint | Response |
 | --- | --- |
 | [/yajurveda/](https://vedicscriptures.github.io/yajurveda/) | List of editions |
-| [/yajurveda/madhyandina/](https://vedicscriptures.github.io/yajurveda/madhyandina/) | Chapter index, counts and sources |
+| [/yajurveda/madhyandina/](https://vedicscriptures.github.io/yajurveda/madhyandina/) | Chapter index and counts |
 | [/yajurveda/madhyandina/1/](https://vedicscriptures.github.io/yajurveda/madhyandina/1/) | All mantras of one adhyaya |
 | [/yajurveda/madhyandina/1/1/](https://vedicscriptures.github.io/yajurveda/madhyandina/1/1/) | One mantra, with an editorial note when applicable |
 
 ## Samaveda API
 
-The [Samaveda dataset](https://github.com/vedicscriptures/samaveda#source-and-license) contains the 1,875 mantras of the Kauthuma recension in accented Devanagari. URLs follow the edition’s continuous numbering. Each mantra identifies its Sanskrit Wikisource revision and CC BY-SA 4.0 license.
+The [Samaveda dataset](https://github.com/vedicscriptures/samaveda#source-and-license) contains the 1,875 mantras of the Kauthuma recension in accented Devanagari. URLs follow the edition’s continuous numbering. The dataset README credits Sanskrit Wikisource contributors under CC BY-SA 4.0 and links the source revisions.
 
 | GET endpoint | Response |
 | --- | --- |
 | [/samaveda/](https://vedicscriptures.github.io/samaveda/) | Available editions |
-| [/samaveda/kauthuma/](https://vedicscriptures.github.io/samaveda/kauthuma/) | Sources and the two archikas with their number ranges |
+| [/samaveda/kauthuma/](https://vedicscriptures.github.io/samaveda/kauthuma/) | The two archikas and their number ranges |
 | [/samaveda/kauthuma/purvarchika/](https://vedicscriptures.github.io/samaveda/kauthuma/purvarchika/) | All 650 Purvarchika mantras |
 | [/samaveda/kauthuma/uttararchika/](https://vedicscriptures.github.io/samaveda/kauthuma/uttararchika/) | All 1,225 Uttararchika mantras |
 | [/samaveda/kauthuma/uttararchika/651/](https://vedicscriptures.github.io/samaveda/kauthuma/uttararchika/651/) | A single mantra with its continuous and group-local numbers |
@@ -266,10 +268,10 @@ The [Shaunaka dataset](https://github.com/vedicscriptures/atharvaveda#source-and
 | GET endpoint | Response |
 | --- | --- |
 | [/atharvaveda/](https://vedicscriptures.github.io/atharvaveda/) | Available editions |
-| [/atharvaveda/shaunaka/](https://vedicscriptures.github.io/atharvaveda/shaunaka/) | Kandas, totals, source and license |
+| [/atharvaveda/shaunaka/](https://vedicscriptures.github.io/atharvaveda/shaunaka/) | Kandas and totals |
 | [/atharvaveda/shaunaka/1/](https://vedicscriptures.github.io/atharvaveda/shaunaka/1/) | Full kanda |
 | [/atharvaveda/shaunaka/1/1/](https://vedicscriptures.github.io/atharvaveda/shaunaka/1/1/) | Full sukta |
-| [/atharvaveda/shaunaka/1/1/1/](https://vedicscriptures.github.io/atharvaveda/shaunaka/1/1/1/) | One mantra and its attribution |
+| [/atharvaveda/shaunaka/1/1/1/](https://vedicscriptures.github.io/atharvaveda/shaunaka/1/1/1/) | One Sanskrit mantra and its printed number |
 
 ## Building and publishing
 

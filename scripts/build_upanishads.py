@@ -19,10 +19,35 @@ def validate_khandas(khandas, mantras, path):
         raise ValueError(f"Khandas do not cover every mantra in {path}")
 
 
+def validate_vallis(chapters, mantras, path):
+    offset = 0
+    for chapter, adhyaya in numbered(chapters, "adhyaya"):
+        for valli, section in numbered(adhyaya["vallis"], "valli"):
+            count = section["mantra_count"]
+            if type(count) is not int or count < 1 or offset + count > len(mantras):
+                raise ValueError(f"Invalid size for valli {chapter}.{valli} in {path}")
+            reference = section["source"]
+            if not reference.get("url") or not reference.get("revision_id"):
+                raise ValueError(f"Missing source for valli {chapter}.{valli} in {path}")
+            for local, mantra in enumerate(mantras[offset:offset + count], 1):
+                if (mantra["adhyaya"], mantra["valli"], mantra["number_in_valli"]) != (chapter, valli, local):
+                    raise ValueError(f"Expected mantra {chapter}.{valli}.{local} in {path}")
+            offset += count
+    if offset != len(mantras):
+        raise ValueError(f"Vallis do not cover every mantra in {path}")
+
+
 def build_upanishads(dataset, output):
     files = sorted((dataset / "texts").glob("*.json"))
     if not files:
         raise ValueError(f"No Upanishad records found in {dataset / 'texts'}")
+    order_path = dataset / "catalog.json"
+    if order_path.exists():
+        order = read_record(order_path)
+        by_id = {path.stem: path for path in files}
+        if not isinstance(order, list) or len(order) != len(files) or set(order) != by_id.keys():
+            raise ValueError(f"Expected each work exactly once in {order_path}")
+        files = [by_id[slug] for slug in order]
 
     catalog = []
     for path in files:
@@ -40,10 +65,12 @@ def build_upanishads(dataset, output):
             if not source.get(key):
                 raise ValueError(f"Missing source {key} in {path}")
 
+        if "adhyayas" in work:
+            validate_vallis(work["adhyayas"], mantras, path)
         for number, mantra in enumerate(mantras, start=1):
             if type(mantra["number"]) is not int or mantra["number"] != number or not mantra["text"].strip():
                 raise ValueError(f"Expected mantra {number} in {path}")
-            record = {"work": slug, "language": work["language"], **mantra, "source": source}
+            record = {"work": slug, "language": work["language"], **mantra}
             write_index(output / slug / str(number), record)
         write_index(output / slug, work)
         catalog.append({key: work[key] for key in ("id", "title", "name", "language", "mantra_count")})

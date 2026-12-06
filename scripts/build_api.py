@@ -12,10 +12,19 @@ def read_record(path):
         raise ValueError(f"{path}: {error}") from error
 
 
+def api_payload(data):
+    """Keep edition citations in the dataset and its README."""
+    if isinstance(data, dict):
+        return {key: api_payload(value) for key, value in data.items() if key not in ("source", "sources")}
+    if isinstance(data, list):
+        return [api_payload(item) for item in data]
+    return data
+
+
 def write_index(directory, data):
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "index.json").open("w", encoding="utf-8") as output:
-        json.dump(data, output, ensure_ascii=False, indent=4)
+        json.dump(api_payload(data), output, ensure_ascii=False, indent=4)
         output.write("\n")
 
 

@@ -25,7 +25,7 @@ def build_yajurveda(dataset, output):
                 raise ValueError(f"Missing source field {field} in {path}")
         context = {
             "work": "yajurveda", "edition": edition["id"], "language": edition["language"],
-            "script": edition["script"], "adhyaya": chapter, "source": source,
+            "script": edition["script"], "adhyaya": chapter,
         }
         chapter_dir = edition_dir / str(chapter)
         for number, verse in numbered(verses, f"mantra in {path}"):
@@ -33,7 +33,7 @@ def build_yajurveda(dataset, output):
                 raise ValueError(f"Empty mantra at {chapter}.{number}")
             write_index(chapter_dir / str(number), {**context, **verse})
         write_index(chapter_dir, {**context, "mantra_count": len(verses), "mantras": verses})
-        chapters.append({"number": chapter, "mantra_count": len(verses), "source": source})
+        chapters.append({"number": chapter, "mantra_count": len(verses)})
 
     total = sum(chapter["mantra_count"] for chapter in chapters)
     if total != edition["mantra_count"]:
