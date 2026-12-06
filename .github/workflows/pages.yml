@@ -91,6 +91,8 @@ jobs:
                       upanishads/katha/119/index.json upanishads/katha/120/index.json \
                       docs/upanishads/prashna/index.html upanishads/prashna/index.json \
                       upanishads/prashna/1/index.json upanishads/prashna/33/index.json upanishads/prashna/67/index.json \
+                      docs/upanishads/mundaka/index.html upanishads/mundaka/index.json \
+                      upanishads/mundaka/1/index.json upanishads/mundaka/39/index.json upanishads/mundaka/64/index.json \
                       rigveda/index.json rigveda/1/index.json rigveda/1/1/index.json \
                       rigveda/1/1/1/index.json rigveda/10/191/4/index.json \
                       yajurveda/index.json yajurveda/madhyandina/index.json yajurveda/madhyandina/1/index.json \

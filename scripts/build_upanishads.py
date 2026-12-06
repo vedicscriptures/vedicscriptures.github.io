@@ -19,22 +19,23 @@ def validate_sections(sections, unit, mantras, path):
         raise ValueError(f"Sections do not cover every mantra in {path}")
 
 
-def validate_vallis(chapters, mantras, path):
+def validate_nested_sections(chapters, chapter_unit, section_unit, mantras, path):
     offset = 0
-    for chapter, adhyaya in numbered(chapters, "adhyaya"):
-        for valli, section in numbered(adhyaya["vallis"], "valli"):
+    for chapter, parent in numbered(chapters, chapter_unit):
+        for number, section in numbered(parent[section_unit + "s"], section_unit):
             count = section["mantra_count"]
             if type(count) is not int or count < 1 or offset + count > len(mantras):
-                raise ValueError(f"Invalid size for valli {chapter}.{valli} in {path}")
-            reference = section["source"]
-            if not reference.get("url") or not reference.get("revision_id"):
-                raise ValueError(f"Missing source for valli {chapter}.{valli} in {path}")
+                raise ValueError(f"Invalid size for {section_unit} {chapter}.{number} in {path}")
+            if section_unit == "valli":
+                reference = section["source"]
+                if not reference.get("url") or not reference.get("revision_id"):
+                    raise ValueError(f"Missing source for valli {chapter}.{number} in {path}")
             for local, mantra in enumerate(mantras[offset:offset + count], 1):
-                if (mantra["adhyaya"], mantra["valli"], mantra["number_in_valli"]) != (chapter, valli, local):
-                    raise ValueError(f"Expected mantra {chapter}.{valli}.{local} in {path}")
+                if (mantra[chapter_unit], mantra[section_unit], mantra[f"number_in_{section_unit}"]) != (chapter, number, local):
+                    raise ValueError(f"Expected mantra {chapter}.{number}.{local} in {path}")
             offset += count
     if offset != len(mantras):
-        raise ValueError(f"Vallis do not cover every mantra in {path}")
+        raise ValueError(f"Sections do not cover every mantra in {path}")
 
 
 def build_upanishads(dataset, output):
@@ -68,7 +69,9 @@ def build_upanishads(dataset, output):
                 raise ValueError(f"Missing source {key} in {path}")
 
         if "adhyayas" in work:
-            validate_vallis(work["adhyayas"], mantras, path)
+            validate_nested_sections(work["adhyayas"], "adhyaya", "valli", mantras, path)
+        if "mundakas" in work:
+            validate_nested_sections(work["mundakas"], "mundaka", "khanda", mantras, path)
         for number, mantra in enumerate(mantras, start=1):
             if type(mantra["number"]) is not int or mantra["number"] != number or not mantra["text"].strip():
                 raise ValueError(f"Expected mantra {number} in {path}")
