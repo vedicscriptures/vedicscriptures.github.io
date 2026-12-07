@@ -23,6 +23,7 @@
 .playground { border-top:1px solid var(--rule); }
 .reading-page { padding-bottom:65px; }.crumbs { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-block:22px; font-size:13px; color:var(--muted); }
 .crumbs a { text-decoration:none; }.crumbs a:hover,.shelf-search:hover { text-decoration:underline; }.crumbs span[aria-hidden] { color:#948976; }
+.collection-cover { width:clamp(110px,22vw,260px); height:auto; aspect-ratio:2 / 1; border-radius:3px; }
 .volume-head { display:flex; align-items:center; gap:24px; border-block:1px solid var(--rule); padding:clamp(23px,3.6vw,52px) 0; }
 .volume-head .folio { width:76px; height:105px; font-size:29px; flex:none; }
 .volume-meta { color:var(--rust); font-size:15px; }.volume-head h1 { margin:.12em 0; font-size:clamp(44px,5.1vw,76px); letter-spacing:-.055em; }.volume-description { max-width:72ch; color:var(--muted); }
@@ -46,3 +47,5 @@
 .chapter-index .section-grid { margin-bottom:12px; }
 
 .reading-page h1, .page-body h2, .section-link strong { overflow-wrap:anywhere; }
+
+@media (max-width:600px) { .volume-head:has(.collection-cover) { flex-direction:column; align-items:flex-start; } .collection-cover { width:100%; max-width:360px; } }

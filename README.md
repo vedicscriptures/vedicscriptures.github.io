@@ -1,5 +1,4 @@
-<div align="center"><h1>Vedic Scriptures APIs</h1></div>
-<p align="center"><img alt="Bhagavad Gita API" src="https://repository-images.githubusercontent.com/314205765/0bb18d80-2b22-11eb-8f6f-ccf20c0c2679" width="400vw"/></p>
+# Vedic Scriptures APIs
 
 ## Scripture library
 
@@ -20,7 +19,7 @@ Choose an API and endpoint to run a request, inspect the JSON response or copy t
 
 ### Languages and translation editions
 
-Each numbered scripture record carries `iast`, romanized from the Sanskrit in that record. Gita chapter names also carry `name_iast`. The original Gita author entries retain their Hindi (`ht`) and English (`et`) fields. For Atharvaveda 1.1.1–4, `translations.hi` and `translations.en` contain the historical translations of Kshemkarandas Trivedi and William Dwight Whitney, respectively. See the [Atharvaveda dataset notes](https://github.com/vedicscriptures/atharvaveda#source-and-license) for their sources and license.
+Each numbered scripture record carries `iast`, romanized from the Sanskrit in that record. Gita chapter names also carry `name_iast`. The original Gita author entries retain their Hindi (`ht`) and English (`et`) fields. For all 153 mantras of Atharvaveda kanda 1, `translations.hi` and `translations.en` contain the historical translations of Kshemkarandas Trivedi and William Dwight Whitney, respectively. See the [Atharvaveda dataset notes](https://github.com/vedicscriptures/atharvaveda#source-and-license) for their sources and license.
 
 The following editions are reading and alignment sources. The four modern Hindi Veda volumes print a Sanskrit Sahitya Prakashan copyright notice. Their Internet Archive records supply no open redistribution grant. The original edition, translator, numbering and terms of each translation must be established before importing its wording into the dataset.
 

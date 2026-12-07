@@ -35,7 +35,7 @@ FIELDS = {
     "rigveda": "Use /rigveda/{mandala}/{sukta}/{mantra}/. Numbers start at 1 within each parent. A sukta returns its ordered mantras. Each mantra includes its number and accented Sanskrit text.",
     "yajurveda": "Use /yajurveda/madhyandina/{adhyaya}/{mantra}/. The edition index gives the count for each adhyaya. A mantra returns its number and Sanskrit text, with an editorial note where applicable.",
     "samaveda": "Use /samaveda/kauthuma/{archika}/{number}/. Purvarchika uses numbers 1–650 and Uttararchika uses 651–1875. Uttararchika also reports the printed group-local number.",
-    "atharvaveda": "Use /atharvaveda/shaunaka/{kanda}/{sukta}/{mantra}/. The final number is the reading position within the sukta. The printed_number field preserves the printed label and is null for unnumbered stanzas.",
+    "atharvaveda": "Use /atharvaveda/shaunaka/{kanda}/{sukta}/{mantra}/. The final number is the reading position within the sukta. The printed_number field preserves the printed label and is null for unnumbered stanzas. All 153 mantras of kanda 1 include Hindi by Kshemkarandas Trivedi and English by William Dwight Whitney under translations.hi and translations.en.",
 }
 
 
@@ -175,14 +175,19 @@ class Collection:
         tools += (f'<details><summary>JavaScript example</summary><pre><code>const response = await fetch(\n'
                   f'  "{BASE}/{example}/"\n);\nconst data = await response.json();</code></pre></details>')
         tools += link(f'https://github.com/vedicscriptures/{self.slug}', 'Dataset & license ↗', 'dataset-link')
+        if not path:
+            tools += link(f'https://www.kaggle.com/datasets/ptprashanttripathi/{self.slug}-api-database',
+                          'Download on Kaggle ↗', 'dataset-link')
         playground = f'/?resource={raw}#playground'
         tools += link(playground, 'Open in playground →', 'dataset-link')
         if bounds:
             content = jump(*bounds) + content
         subtitle = self.sa if not path else self.name
         page_title = f'{self.name} API' if not path else f'{title} · {self.name}'
-        html = TEMPLATE.substitute(page_title=escape(page_title), description=escape(summary), url=url, playground=escape(playground),
-                                   breadcrumbs=crumbs, color=self.color, cover=folio(self.mark),
+        image_url = f"/assets/images/covers/{self.slug}.webp"
+        cover = folio(self.mark) if path else f'<img class="collection-cover" src="{image_url}" width="1200" height="600" alt="">'
+        html = TEMPLATE.substitute(image_url=image_url, page_title=escape(page_title), description=escape(summary), url=url, playground=escape(playground),
+                                   breadcrumbs=crumbs, color=self.color, cover=cover,
                                    subtitle=escape(subtitle), heading=escape(title), summary=escape(summary),
                                    content=content, tools=tools)
         folder = self.output / url.strip("/")
