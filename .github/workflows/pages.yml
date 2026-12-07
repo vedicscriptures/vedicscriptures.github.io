@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   build:
@@ -32,11 +32,17 @@ jobs:
           path: dataset
           persist-credentials: false
 
+      - name: Read the published Upanishads revision
+        id: upanishads
+        run: |
+          sha=$(jq -er '.commit | select(test("^[0-9a-f]{40}$"))' website/upanishads-release.json)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
       - name: Check out the Upanishads dataset
         uses: actions/checkout@v6
         with:
           repository: vedicscriptures/upanishads
-          ref: main
+          ref: ${{ steps.upanishads.outputs.sha }}
           path: upanishads
           persist-credentials: false
 
@@ -73,7 +79,10 @@ jobs:
           persist-credentials: false
 
       - name: Assemble the static website and APIs
-        run: python3 website/scripts/build_site.py dataset --upanishads upanishads --rigveda rigveda --yajurveda yajurveda --samaveda samaveda --atharvaveda atharvaveda
+        run: |
+          test "$(git -C upanishads rev-parse HEAD)" = "$(jq -r .commit website/upanishads-release.json)"
+          python3 website/scripts/build_site.py dataset --upanishads upanishads --rigveda rigveda --yajurveda yajurveda --samaveda samaveda --atharvaveda atharvaveda
+          cp website/upanishads-release.json website/dist/assets/upanishads-release.json
 
       - name: Verify published files
         working-directory: website/dist

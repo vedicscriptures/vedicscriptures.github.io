@@ -314,7 +314,9 @@ The [Shaunaka dataset](https://github.com/vedicscriptures/atharvaveda#source-and
 
 ## Building and publishing
 
-Chapter and verse records are maintained in [vedicscriptures/bhagavad-gita](https://github.com/vedicscriptures/bhagavad-gita). Each push to this website's `main` branch combines the HTML, CSS and JavaScript in `public/` with the latest Gita, Upanishads, Rigveda, Yajurveda, Samaveda and Atharvaveda datasets from their respective `main` branches and deploys the result to GitHub Pages. After a data-only update, select **Actions → Build and deploy the Vedic Scriptures APIs → Run workflow** on the website's `main` branch to publish it immediately.
+Each push to this website's `main` branch builds the static site from `public/` and the scripture datasets. An Upanishads release tag updates the [pinned Upanishads commit](upanishads-release.json) and triggers deployment. The build publishes that revision at [assets/upanishads-release.json](https://vedicscriptures.github.io/assets/upanishads-release.json). See the [Upanishads release workflow](https://github.com/vedicscriptures/upanishads#releasing-a-tag).
+
+The site reads Gita, Rigveda, Yajurveda, Samaveda and Atharvaveda from their respective `main` branches. For a data-only update to one of those collections, run **Actions → Build and deploy the Vedic Scriptures APIs → Run workflow** on the website's `main` branch.
 
 With the website, `bhagavad-gita`, `upanishads`, `rigveda`, `yajurveda`, `samaveda` and `atharvaveda` repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the Gita dataset’s verse counts.
 
