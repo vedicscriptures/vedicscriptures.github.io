@@ -35,7 +35,7 @@ FIELDS = {
     "rigveda": "Use /rigveda/{mandala}/{sukta}/{mantra}/. Numbers start at 1 within each parent. A sukta returns its ordered mantras. Each mantra includes its number and accented Sanskrit text.",
     "yajurveda": "Use /yajurveda/madhyandina/{adhyaya}/{mantra}/. The edition index gives the count for each adhyaya. A mantra returns its number and Sanskrit text, with an editorial note where applicable.",
     "samaveda": "Use /samaveda/kauthuma/{archika}/{number}/. Purvarchika uses numbers 1–650 and Uttararchika uses 651–1875. Uttararchika also reports the printed group-local number.",
-    "atharvaveda": "Use /atharvaveda/shaunaka/{kanda}/{sukta}/{mantra}/. The final number is the reading position within the sukta. The printed_number field preserves the printed label and is null for unnumbered stanzas. All 153 mantras of kanda 1 include Hindi by Kshemkarandas Trivedi and English by William Dwight Whitney under translations.hi and translations.en.",
+    "atharvaveda": "Use /atharvaveda/shaunaka/{kanda}/{sukta}/{mantra}/. The final number is the reading position within the sukta. The printed_number field preserves the printed label and is null for unnumbered stanzas. All 360 mantras in kandas 1 and 2 include Hindi by Kshemkarandas Trivedi and English by William Dwight Whitney under translations.hi and translations.en.",
 }
 
 
