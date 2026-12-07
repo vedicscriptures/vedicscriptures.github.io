@@ -23,18 +23,18 @@ Each numbered scripture record carries `iast`, romanized from the Sanskrit in th
 
 All 10,552 Rigveda mantras have `translations.en`. The 8,766 with a Hindi interpretation also have `translations.hi`. Hindi coverage is complete in mandalas 1–7 and 9, with 1,323 of 1,716 mantras covered in mandala 8 and 361 of 1,754 in mandala 10. The reader and playground use the same text. [Mandala 1 sources](https://github.com/vedicscriptures/rigveda#translation-pages-for-mandala-1) · [Mandala 2–5 sources](https://github.com/vedicscriptures/rigveda#translation-pages-for-mandalas-25) · [Mandala 6–10 sources and coverage](https://github.com/vedicscriptures/rigveda#translation-sources-for-mandalas-610) · [Additional Hindi sources for mandalas 8 and 10](https://github.com/vedicscriptures/rigveda#additional-hindi-sources-for-mandalas-8-and-10)
 
-The following editions are reading and alignment sources. The four modern Hindi Veda volumes print a Sanskrit Sahitya Prakashan copyright notice. Their Internet Archive records supply no open redistribution grant. The original edition, translator, numbering and terms of each translation must be established before importing its wording into the dataset.
+These editions provide additional reading alongside the translations described above.
 
-| Collection | Hindi reading edition | Earlier Hindi witness | English reading edition |
-| --- | --- | --- | --- |
-| Bhagavad Gita | Existing author translations in the [canonical Gita records](https://github.com/vedicscriptures/bhagavad-gita/tree/main/slok) | Each record identifies the author of the available translations | [Annie Besant, 1911](https://archive.org/details/bhagavad-gita-english-translation-by-annie-besant) |
-| Rigveda | [Ganga Sahay Sharma, 2016 edition](https://archive.org/details/20200426_20200426_0443) | [Dayananda Saraswati, 1880, partial commentary](https://archive.org/details/nyRn_rigveda-bhashyam-by-sri-dayananda-saraswati-with-sanskrit-and-hindi-commentary-1) | [R. T. H. Griffith, verse-indexed text](https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda) |
-| Yajurveda | [Rekha Vyas, 2015 edition](https://archive.org/details/20200426_20200426_0918) | [Dayananda Saraswati, Yajurveda Bhashya](https://archive.org/details/maharshikrit-yaju-bhashya-complete) | [Griffith, The Texts of the White Yajurveda, 1899](https://archive.org/details/textswhiteyajur01grifgoog) |
-| Samaveda | [Rekha Vyas, 2015 edition](https://archive.org/details/20200426_20200426_0914) | [Ramswarup Sharma, 1917](https://archive.org/details/xwKr_samaveda-samhita-with-sayana-bhashya-and-hindi-trans.-by-ramswarup-sharma-1917-s) | [Griffith, The Hymns of the Sama Veda, 1893](https://archive.org/details/in.ernet.dli.2015.47949) |
-| Atharvaveda | [Ganga Sahay Sharma, 2015 edition](https://archive.org/details/20200426_20200426_0846) | [Kshemkarandas Trivedi, multiple kanda scans](https://archive.org/details/AtharvaVedaBhashyamTrivediKshemakarandas) | Whitney–Lanman, 1905, [volume I](https://archive.org/details/atharvavedasamhi01whituoft) and [volume II](https://archive.org/details/atharvavedasamhi02whituoft), and [Griffith, Book XX](https://wiswo.org/books/_resources/book-reference-pdfs/Griffith-1917-Hymns-of-the-Atharva-Veda-2.pdf) |
-| Upanishads | [Shriram Sharma Acharya, three Hindi volumes](https://archive.org/details/108-upanishad-gyan-khand-sadhana-khand-brahma-vidya-khand-with-hindi-explanation) | [Work-by-work edition index](https://github.com/vedicscriptures/upanishads/blob/main/TRANSLATION_SOURCES.md) | [Max Müller, part I](https://archive.org/details/upanishads01mluoft), [part II](https://archive.org/details/in.ernet.dli.2015.22552), [Aiyar, Thirty Minor Upanishads](https://archive.org/details/thirtyminorupani00naraiala) and [the 108-work reference collection](https://archive.org/details/1UpanishadsRigVeda) |
+| Collection | Hindi reading editions | English reading editions |
+| --- | --- | --- |
+| Bhagavad Gita | *Bhagavad Gita*, translations and commentaries by the [authors credited in the dataset](https://github.com/vedicscriptures/bhagavad-gita#translation-and-commentary-authors) | Annie Besant, *The Bhagavad Gita* (1911) |
+| Rigveda | Ganga Sahay Sharma, *Rigveda* (2016 edition) and Dayananda Saraswati, *Ṛgvedabhāṣyam* | Ralph T. H. Griffith, *The Hymns of the Rigveda* |
+| Yajurveda | Rekha Vyas, *Yajurveda* (2015 edition) and Dayananda Saraswati, *Yajurvedabhāṣya* | Ralph T. H. Griffith, *The Texts of the White Yajurveda* |
+| Samaveda | Rekha Vyas, *Samaveda* (2015 edition) and Ramswarup Sharma, *Sāmaveda Saṃhitā* (1917) | Ralph T. H. Griffith, *The Hymns of the Sāma Veda* |
+| Atharvaveda | Ganga Sahay Sharma, *Atharvaveda* (2015 edition) and Kshemkarandas Trivedi, *Atharvaveda Bhashyam* | William Dwight Whitney, *Atharva-Veda Saṃhitā*, edited by Charles Rockwell Lanman, and Ralph T. H. Griffith, *The Hymns of the Atharva-Veda* |
+| Upanishads | Shriram Sharma Acharya, *108 Upanishads*, in three volumes | F. Max Müller, *The Upanishads*, parts I and II, and K. Narayanasvami Aiyar, *Thirty Minor Upanishads*. [Work-by-work reading editions](https://github.com/vedicscriptures/upanishads/blob/main/TRANSLATION_SOURCES.md) |
 
-For alignment, use the Mādhyaṃdina text for Yajurveda and the Kauthuma text for Samaveda. The Samaveda API uses continuous numbering through 1,875. Match Sanskrit incipits across archikas and editions. The Shaunaka Atharvaveda preserves repeated and missing printed numbers. The two Rigveda uploads ending in `0443` and `0448` have identical PDF bytes.
+For alignment, use the Mādhyaṃdina text for Yajurveda and the Kauthuma text for Samaveda. The Samaveda API uses continuous numbering through 1,875. Match Sanskrit incipits across archikas and editions. The Shaunaka Atharvaveda preserves repeated and missing printed numbers.
 
 To regenerate the canonical IAST fields after a Sanskrit import, install `indic-transliteration==2.3.110` in a Python environment and run `python scripts/update_iast.py ../bhagavad-gita ../rigveda ../yajurveda ../samaveda ../atharvaveda ../upanishads` from this repository. Add `--check` to verify the stored fields. Sāman pitch numbers and Vedic accents are retained. Supplemental signs without a Roman equivalent pass through, including the source's marked vocalic ṛ and three private-use characters in Samaveda.
 
@@ -284,11 +284,11 @@ fetch('https://vedicscriptures.github.io/bhagavad-gita/1/')
 
 All 108 works have a reader, a work endpoint and individual JSON records at `/upanishads/{work}/{number}/`. Use the title and identifier from the [live catalogue](https://vedicscriptures.github.io/upanishads/). The work endpoint gives the record count, and editions with passage-based numbering include `record_unit` and `numbering_note`.
 
-The 108 Devanagari transcriptions are by Sanskrit Wikisource contributors and licensed under CC BY-SA 4.0. Prashna uses [revision 400463](https://sa.wikisource.org/w/index.php?oldid=400463), Mundaka uses [revision 415828](https://sa.wikisource.org/w/index.php?oldid=415828) and Mandukya uses [revision 414993](https://sa.wikisource.org/w/index.php?oldid=414993). The Taittiriya [work index](https://sa.wikisource.org/w/index.php?oldid=41423) links its three vallis. Aitareya uses [revision 230282](https://sa.wikisource.org/w/index.php?oldid=230282). The [Chandogya index](https://sa.wikisource.org/w/index.php?oldid=226101) links its eight chapters. The dataset README documents each edition and how its records are numbered. [Upanishads sources and license](https://github.com/vedicscriptures/upanishads#source-and-license)
+The [Upanishads dataset](https://github.com/vedicscriptures/upanishads) documents the Sanskrit editions, their editors where known, and the numbering used for each work. [Dataset license](https://github.com/vedicscriptures/upanishads/blob/main/LICENSE)
 
 ## Rigveda API
 
-The [Rigveda dataset](https://github.com/vedicscriptures/rigveda#source-and-license) contains the accented Devanagari transcription from Sanskrit Wikisource under CC BY-SA 4.0. Addresses use the mandala, sukta and mantra numbers in that edition. Each URL also accepts an explicit `index.json`.
+The [Rigveda dataset](https://github.com/vedicscriptures/rigveda#source-and-license) contains the *Ṛgveda Saṃhitā* in accented Devanagari. Addresses use the mandala, sukta and mantra numbers in that edition. Each URL also accepts an explicit `index.json`.
 
 | GET endpoint | Response |
 | --- | --- |
@@ -299,7 +299,7 @@ The [Rigveda dataset](https://github.com/vedicscriptures/rigveda#source-and-lice
 
 ## Yajurveda API
 
-The [Yajurveda dataset](https://github.com/vedicscriptures/yajurveda#source-and-license) begins with the Madhyandina Vajasaneyi Samhita of the Shukla Yajurveda. It contains 40 chapters and 1,975 Sanskrit mantras. The dataset README credits Sanskrit Wikisource contributors under CC BY-SA 4.0 and links the source revisions.
+The [Yajurveda dataset](https://github.com/vedicscriptures/yajurveda#source-and-license) begins with the Madhyandina Vajasaneyi Samhita of the Shukla Yajurveda. It contains 40 chapters and 1,975 Sanskrit mantras.
 
 | GET endpoint | Response |
 | --- | --- |
@@ -310,7 +310,7 @@ The [Yajurveda dataset](https://github.com/vedicscriptures/yajurveda#source-and-
 
 ## Samaveda API
 
-The [Samaveda dataset](https://github.com/vedicscriptures/samaveda#source-and-license) contains the 1,875 mantras of the Kauthuma recension in accented Devanagari. URLs follow the edition’s continuous numbering. The dataset README credits Sanskrit Wikisource contributors under CC BY-SA 4.0 and links the source revisions.
+The [Samaveda dataset](https://github.com/vedicscriptures/samaveda#source-and-license) contains the 1,875 mantras of the Kauthuma recension in accented Devanagari. URLs follow the edition’s continuous numbering.
 
 | GET endpoint | Response |
 | --- | --- |
@@ -322,7 +322,7 @@ The [Samaveda dataset](https://github.com/vedicscriptures/samaveda#source-and-li
 
 ## Atharvaveda API
 
-The [Shaunaka dataset](https://github.com/vedicscriptures/atharvaveda#source-and-license) contains 20 kandas, 731 suktas and 5,933 mantra records from the accented Wikisource transcription under CC BY-SA 4.0. The URL uses the reading position within the sukta. The JSON preserves the printed number separately, including repeated labels. The chapter files are also available on [Kaggle](https://www.kaggle.com/datasets/ptprashanttripathi/atharvaveda-api-database).
+The [Shaunaka dataset](https://github.com/vedicscriptures/atharvaveda#source-and-license) contains 20 kandas, 731 suktas and 5,933 mantra records in accented Devanagari. The URL uses the reading position within the sukta. The JSON preserves the printed number separately, including repeated labels. The chapter files are also available on [Kaggle](https://www.kaggle.com/datasets/ptprashanttripathi/atharvaveda-api-database).
 
 | GET endpoint | Response |
 | --- | --- |
