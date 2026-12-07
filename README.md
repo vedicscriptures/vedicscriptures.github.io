@@ -19,7 +19,7 @@ Choose an API and endpoint to run a request, inspect the JSON response or copy t
 
 ### Languages and translation editions
 
-Each numbered scripture record carries `iast`, romanized from the Sanskrit in that record. Gita chapter names also carry `name_iast`. The original Gita author entries retain their Hindi (`ht`) and English (`et`) fields. For all 1,744 mantras of Atharvaveda kandas 1–6, `translations.hi` and `translations.en` contain the historical translations of Kshemkarandas Trivedi and William Dwight Whitney, respectively. See the [Atharvaveda dataset notes](https://github.com/vedicscriptures/atharvaveda#source-and-license) for their sources and license.
+Each numbered scripture record carries `iast`, romanized from the Sanskrit in that record. Gita chapter names also carry `name_iast`. The original Gita author entries retain their Hindi (`ht`) and English (`et`) fields. For all 2,941 mantras of Atharvaveda kandas 1–10, `translations.hi` and `translations.en` contain the historical translations of Kshemkarandas Trivedi and William Dwight Whitney, respectively. See the [Atharvaveda dataset notes](https://github.com/vedicscriptures/atharvaveda#source-and-license) for their sources and license.
 
 The following editions are reading and alignment sources. The four modern Hindi Veda volumes print a Sanskrit Sahitya Prakashan copyright notice. Their Internet Archive records supply no open redistribution grant. The original edition, translator, numbering and terms of each translation must be established before importing its wording into the dataset.
 
