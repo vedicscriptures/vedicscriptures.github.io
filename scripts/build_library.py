@@ -114,8 +114,23 @@ def verses(rows, raw_prefix, *, gita=False, unit="mantra"):
         raw = link(raw_path if gita else raw_path + 'index.json', 'JSON ↗')
         html.append(f'<article class="verse" id="verse-{number}" tabindex="-1"><div class="verse-meta">'
                     f'{link(f"#verse-{number}", label)}{raw}</div><p class="sanskrit-text" lang="sa">{escape(text)}</p>')
-        if gita and row.get("transliteration"):
-            html.append(f'<details><summary>Transliteration</summary><p>{escape(row["transliteration"])}</p></details>')
+        roman = row.get("iast") or (row.get("transliteration") if gita else None)
+        if roman:
+            label = "IAST transliteration" if row.get("iast") else "Transliteration"
+            html.append(f'<details><summary>{label}</summary><p lang="sa-Latn">{escape(roman)}</p></details>')
+        for language, label in (("hi", "हिंदी अनुवाद"), ("en", "English translation")):
+            translation = row.get("translations", {}).get(language)
+            if gita:
+                key = "ht" if language == "hi" else "et"
+                for author in row.values():
+                    if isinstance(author, dict) and author.get(key):
+                        candidate = author[key].strip()
+                        if candidate and "did not comment" not in candidate.lower():
+                            translation = candidate
+                            label += f' · {author["author"]}'
+                            break
+            if translation:
+                html.append(f'<details><summary>{escape(label)}</summary><p lang="{language}">{escape(translation)}</p></details>')
         if row.get("source_note"):
             html.append(f'<p class="hint">{escape(row["source_note"])}</p>')
         html.append('</article>')
@@ -247,13 +262,16 @@ def upanishads(c):
             heading, sections = "Questions", meta["prashnas"]
         if sections:
             body += grid(heading, section_range_links(sections))
-        prayers = [("Opening invocation", meta.get("opening_invocation"))]
-        prayers.extend((f'Valli {v["number"]} opening invocation', v["opening_invocation"])
+        prayers = [("Opening invocation", meta, "opening_invocation")]
+        prayers.extend((f'Valli {v["number"]} opening invocation', v, "opening_invocation")
                        for v in meta.get("vallis", []) if "opening_invocation" in v)
-        prayers.extend([("Closing invocation", meta.get("closing_invocation")), ("Closing formula", meta.get("closing_formula"))])
-        for label, text in prayers:
-            if text:
-                body += f'<details class="invocation"><summary>{label}</summary><p class="sanskrit-text" lang="sa">{escape(text)}</p></details>'
+        prayers.extend([("Closing invocation", meta, "closing_invocation"), ("Closing formula", meta, "closing_formula")])
+        for label, section, field in prayers:
+            if section.get(field):
+                body += f'<details class="invocation"><summary>{label}</summary><p class="sanskrit-text" lang="sa">{escape(section[field])}</p>'
+                if section.get(field + "_iast"):
+                    body += f'<p lang="sa-Latn">{escape(section[field + "_iast"])}</p>'
+                body += '</details>'
         summary = f'{meta["veda"]} · {count} numbered records. ' + meta.get("numbering_note", "")
         c.publish(slug + '/', title, summary.strip(), body + verses(rows, raw, unit=meta.get("record_unit", "mantra")), raw, bounds=(1, count))
     c.landing(f'{len(works)} works · {sum(w["mantra_count"] for w in works)} records', "Works", links)

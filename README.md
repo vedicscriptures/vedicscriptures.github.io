@@ -18,6 +18,25 @@ Choose an API and endpoint to run a request, inspect the JSON response or copy t
 
 ## 🚀 API Reference
 
+### Languages and translation editions
+
+Each numbered scripture record carries `iast`, romanized from the Sanskrit in that record. Gita chapter names also carry `name_iast`. The original Gita author entries retain their Hindi (`ht`) and English (`et`) fields. For Atharvaveda 1.1.1–4, `translations.hi` and `translations.en` contain the historical translations of Kshemkarandas Trivedi and William Dwight Whitney, respectively. See the [Atharvaveda dataset notes](https://github.com/vedicscriptures/atharvaveda#source-and-license) for their sources and license.
+
+The following editions are reading and alignment sources. The four modern Hindi Veda volumes print a Sanskrit Sahitya Prakashan copyright notice. Their Internet Archive records supply no open redistribution grant. The original edition, translator, numbering and terms of each translation must be established before importing its wording into the dataset.
+
+| Collection | Hindi reading edition | Earlier Hindi witness | English reading edition |
+| --- | --- | --- | --- |
+| Bhagavad Gita | Existing author translations in the [canonical Gita records](https://github.com/vedicscriptures/bhagavad-gita/tree/main/slok) | Each record identifies the author of the available translations | [Annie Besant, 1911](https://archive.org/details/bhagavad-gita-english-translation-by-annie-besant) |
+| Rigveda | [Ganga Sahay Sharma, 2016 edition](https://archive.org/details/20200426_20200426_0443) | [Dayananda Saraswati, 1880, partial commentary](https://archive.org/details/nyRn_rigveda-bhashyam-by-sri-dayananda-saraswati-with-sanskrit-and-hindi-commentary-1) | [R. T. H. Griffith, verse-indexed text](https://en.wikisource.org/wiki/The_Hymns_of_the_Rigveda) |
+| Yajurveda | [Rekha Vyas, 2015 edition](https://archive.org/details/20200426_20200426_0918) | [Dayananda Saraswati, Yajurveda Bhashya](https://archive.org/details/maharshikrit-yaju-bhashya-complete) | [Griffith, The Texts of the White Yajurveda, 1899](https://archive.org/details/textswhiteyajur01grifgoog) |
+| Samaveda | [Rekha Vyas, 2015 edition](https://archive.org/details/20200426_20200426_0914) | [Ramswarup Sharma, 1917](https://archive.org/details/xwKr_samaveda-samhita-with-sayana-bhashya-and-hindi-trans.-by-ramswarup-sharma-1917-s) | [Griffith, The Hymns of the Sama Veda, 1893](https://archive.org/details/in.ernet.dli.2015.47949) |
+| Atharvaveda | [Ganga Sahay Sharma, 2015 edition](https://archive.org/details/20200426_20200426_0846) | [Kshemkarandas Trivedi, multiple kanda scans](https://archive.org/details/AtharvaVedaBhashyamTrivediKshemakarandas) | Whitney–Lanman, 1905, [volume I](https://archive.org/details/atharvavedasamhi01whituoft) and [volume II](https://archive.org/details/atharvavedasamhi02whituoft) |
+| Upanishads | [Shriram Sharma Acharya, three Hindi volumes](https://archive.org/details/108-upanishad-gyan-khand-sadhana-khand-brahma-vidya-khand-with-hindi-explanation) | [Work-by-work edition index](https://github.com/vedicscriptures/upanishads/blob/main/TRANSLATION_SOURCES.md) | [Max Müller, part I](https://archive.org/details/upanishads01mluoft), [part II](https://archive.org/details/in.ernet.dli.2015.22552), [Aiyar, Thirty Minor Upanishads](https://archive.org/details/thirtyminorupani00naraiala) and [the 108-work reference collection](https://archive.org/details/1UpanishadsRigVeda) |
+
+For alignment, use the Mādhyaṃdina text for Yajurveda and the Kauthuma text for Samaveda. The Samaveda API uses continuous numbering through 1,875. Match Sanskrit incipits across archikas and editions. The Shaunaka Atharvaveda preserves repeated and missing printed numbers. The two Rigveda uploads ending in `0443` and `0448` have identical PDF bytes.
+
+To regenerate the canonical IAST fields after a Sanskrit import, install `indic-transliteration==2.3.110` in a Python environment and run `python scripts/update_iast.py ../bhagavad-gita ../rigveda ../yajurveda ../samaveda ../atharvaveda ../upanishads` from this repository. Add `--check` to verify the stored fields. Sāman pitch numbers and Vedic accents are retained. Supplemental signs without a Roman equivalent pass through, including the source's marked vocalic ṛ and three private-use characters in Samaveda.
+
 | GET route | Response | Live example |
 | --- | --- | --- |
 | `/bhagavad-gita/` | Metadata for all 18 chapters | [All chapters](https://vedicscriptures.github.io/bhagavad-gita/) |
