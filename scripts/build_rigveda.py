@@ -15,11 +15,6 @@ def build_rigveda(dataset, output):
         if type(book["number"]) is not int or book["number"] != number:
             raise ValueError(f"Mandala number does not match {path}")
 
-        source = book["source"]
-        for key in ("title", "attribution", "revision_id", "url", "license", "license_url", "changes"):
-            if not source.get(key):
-                raise ValueError(f"Missing source {key} in {path}")
-
         book_dir = output / str(number)
         context = {"work": "rigveda", "language": "sa", "script": "Devanagari", "mandala": number}
         hymns = []

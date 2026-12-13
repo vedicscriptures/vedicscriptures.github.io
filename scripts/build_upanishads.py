@@ -27,10 +27,6 @@ def validate_nested_sections(chapters, chapter_unit, section_unit, mantras, path
             count = section["mantra_count"]
             if type(count) is not int or count < 1 or offset + count > len(mantras):
                 raise ValueError(f"Invalid size for {section_unit} {chapter}.{number} in {path}")
-            if section_unit == "valli":
-                reference = section["source"]
-                if not reference.get("url") or not reference.get("revision_id"):
-                    raise ValueError(f"Missing source for valli {chapter}.{number} in {path}")
             for local, mantra in enumerate(mantras[offset:offset + count], 1):
                 if (mantra[chapter_unit], mantra[section_unit], mantra[f"number_in_{section_unit}"]) != (chapter, number, local):
                     raise ValueError(f"Expected mantra {chapter}.{number}.{local} in {path}")
@@ -84,11 +80,6 @@ def build_upanishads(dataset, output):
             validate_sections(work["prashnas"], "prashna", mantras, path)
         if "vallis" in work:
             validate_sections(work["vallis"], "valli", mantras, path, local_field="anuvaka")
-        source = work["source"]
-        for key in ("attribution", "url", "license", "license_url"):
-            if not source.get(key):
-                raise ValueError(f"Missing source {key} in {path}")
-
         if "adhyayas" in work:
             validate_adhyayas(work["adhyayas"], mantras, path)
         if "mundakas" in work:

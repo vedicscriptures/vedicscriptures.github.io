@@ -16,7 +16,7 @@ def read_record(path):
 def api_payload(data):
     """Keep edition citations in the dataset and its README."""
     if isinstance(data, dict):
-        return {key: api_payload(value) for key, value in data.items() if key not in ("source", "sources")}
+        return {key: api_payload(value) for key, value in data.items() if key not in ("source", "sources", "revision_id")}
     if isinstance(data, list):
         return [api_payload(item) for item in data]
     return data

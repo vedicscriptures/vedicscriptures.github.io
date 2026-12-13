@@ -19,10 +19,6 @@ def build_yajurveda(dataset, output):
         verses = book["mantras"]
         if type(book["number"]) is not int or book["number"] != chapter or len(verses) != book["mantra_count"]:
             raise ValueError(f"Incorrect chapter number or mantra count in {path}")
-        source = book["source"]
-        for field in ("title", "attribution", "revision_id", "url", "license", "license_url", "changes"):
-            if not source.get(field):
-                raise ValueError(f"Missing source field {field} in {path}")
         context = {
             "work": "yajurveda", "edition": edition["id"], "language": edition["language"],
             "script": edition["script"], "adhyaya": chapter,

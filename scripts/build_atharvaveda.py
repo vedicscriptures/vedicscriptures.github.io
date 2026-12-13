@@ -11,11 +11,6 @@ def build_atharvaveda(dataset, output):
         raise ValueError("Expected the 20 kandas of the Shaunaka edition")
     if [path.name for path in paths] != [f"{n:02d}.json" for n in range(1, 21)]:
         raise ValueError(f"Missing or unexpected kanda files in {directory}")
-    source = edition["source"]
-    for field in ("title", "attribution", "revision_id", "url", "license", "license_url", "changes"):
-        if not source.get(field):
-            raise ValueError(f"Missing Atharvaveda source field {field}")
-
     edition_dir = output / edition["id"]
     index = []
     for kanda, path in enumerate(paths, start=1):

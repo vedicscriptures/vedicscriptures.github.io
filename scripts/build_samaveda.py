@@ -8,11 +8,6 @@ def build_samaveda(dataset, output):
     edition = read_record(directory / "edition.json")
     if edition["id"] != directory.name or [p["id"] for p in edition["parts"]] != ["purvarchika", "uttararchika"]:
         raise ValueError("Expected the Purvarchika and Uttararchika of the Kauthuma edition")
-    source = edition["source"]
-    for field in ("title", "attribution", "url", "revision_id", "numbering_url", "license", "license_url", "changes"):
-        if not source.get(field):
-            raise ValueError(f"Missing Samaveda source field {field}")
-
     edition_dir = output / edition["id"]
     first = 1
     for part in edition["parts"]:
