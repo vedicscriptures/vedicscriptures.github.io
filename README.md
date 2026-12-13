@@ -362,3 +362,7 @@ The workflow requires **Settings → Pages → Build and deployment → Source**
 
 <hr>
 <p align="center">Developed with ❤️ in India 🇮🇳</p>
+
+## License
+
+[GPL-3.0](LICENSE)
