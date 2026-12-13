@@ -1,0 +1,292 @@
+openapi: 3.0.3
+info:
+  title: Rigveda API
+  description: Accented Sanskrit and IAST for the Rigveda, with English and available Hindi translations.
+  version: 1.0.0
+servers:
+- url: https://vedicscriptures.github.io/rigveda
+paths:
+  /:
+    get:
+      operationId: getCatalog
+      summary: List mandalas
+      responses:
+        '200':
+          description: List mandalas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+  /{mandala}/:
+    get:
+      operationId: getMandala
+      summary: Get a mandala and its sukta index
+      parameters:
+      - name: mandala
+        in: path
+        required: true
+        description: Mandala number.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 10
+        example: 1
+      responses:
+        '200':
+          description: Get a mandala and its sukta index.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mandala'
+        '404':
+          description: The requested resource was not found.
+  /{mandala}/{sukta}/:
+    get:
+      operationId: getSukta
+      summary: Get a sukta with its mantras
+      parameters:
+      - name: mandala
+        in: path
+        required: true
+        description: Mandala number.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 10
+        example: 1
+      - name: sukta
+        in: path
+        required: true
+        description: Sukta number within the parent division.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: Get a sukta with its mantras.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sukta'
+        '404':
+          description: The requested resource was not found.
+  /{mandala}/{sukta}/{mantra}/:
+    get:
+      operationId: getMantra
+      summary: Get one mantra
+      parameters:
+      - name: mandala
+        in: path
+        required: true
+        description: Mandala number.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 10
+        example: 1
+      - name: sukta
+        in: path
+        required: true
+        description: Sukta number within the parent division.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      - name: mantra
+        in: path
+        required: true
+        description: Mantra number in reading order.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: Get one mantra.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mantra'
+        '404':
+          description: The requested resource was not found.
+components:
+  schemas:
+    Catalog:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        language:
+          type: string
+        mandala_count:
+          type: integer
+        mandalas:
+          type: array
+          items:
+            $ref: '#/components/schemas/MandalaSummary'
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        script:
+          type: string
+        sukta_count:
+          type: integer
+        title:
+          type: string
+      required:
+      - id
+      - language
+      - mandala_count
+      - mandalas
+      - mantra_count
+      - name
+      - script
+      - sukta_count
+      - title
+    MandalaSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        mantra_count:
+          type: integer
+        number:
+          type: integer
+        sukta_count:
+          type: integer
+      required:
+      - mantra_count
+      - number
+      - sukta_count
+    Mandala:
+      type: object
+      additionalProperties: false
+      properties:
+        language:
+          type: string
+        mandala:
+          type: integer
+        mantra_count:
+          type: integer
+        script:
+          type: string
+        sukta_count:
+          type: integer
+        suktas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SuktaEntry'
+        work:
+          type: string
+      required:
+      - language
+      - mandala
+      - mantra_count
+      - script
+      - sukta_count
+      - suktas
+      - work
+    SuktaEntry:
+      type: object
+      additionalProperties: false
+      properties:
+        mantra_count:
+          type: integer
+        number:
+          type: integer
+      required:
+      - mantra_count
+      - number
+    Sukta:
+      type: object
+      additionalProperties: false
+      properties:
+        language:
+          type: string
+        mandala:
+          type: integer
+        mantra_count:
+          type: integer
+        mantras:
+          type: array
+          items:
+            $ref: '#/components/schemas/MantraText'
+        script:
+          type: string
+        sukta:
+          type: integer
+        work:
+          type: string
+      required:
+      - language
+      - mandala
+      - mantra_count
+      - mantras
+      - script
+      - sukta
+      - work
+    MantraText:
+      type: object
+      additionalProperties: false
+      properties:
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        number:
+          type: integer
+        text:
+          type: string
+        translations:
+          $ref: '#/components/schemas/Translations'
+      required:
+      - iast
+      - number
+      - text
+      - translations
+    Translations:
+      type: object
+      additionalProperties: false
+      properties:
+        en:
+          type: string
+          description: English translation.
+        hi:
+          type: string
+          description: Hindi translation.
+      required:
+      - en
+    Mantra:
+      type: object
+      additionalProperties: false
+      properties:
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        language:
+          type: string
+        mandala:
+          type: integer
+        number:
+          type: integer
+        script:
+          type: string
+        sukta:
+          type: integer
+        text:
+          type: string
+        translations:
+          $ref: '#/components/schemas/Translations'
+        work:
+          type: string
+      required:
+      - iast
+      - language
+      - mandala
+      - number
+      - script
+      - sukta
+      - text
+      - translations
+      - work

@@ -1,0 +1,298 @@
+openapi: 3.0.3
+info:
+  title: Upanishads API
+  description: Sanskrit and IAST for 108 Upanishads. Passage units and division numbering can vary by
+    work.
+  version: 1.0.0
+servers:
+- url: https://vedicscriptures.github.io/upanishads
+paths:
+  /:
+    get:
+      operationId: getCatalog
+      summary: List works in Muktika order
+      responses:
+        '200':
+          description: List works in Muktika order.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WorkSummary'
+  /{work}/:
+    get:
+      operationId: getWork
+      summary: Get an Upanishad and its division metadata
+      parameters:
+      - name: work
+        in: path
+        required: true
+        description: Upanishad identifier from the work catalog.
+        schema:
+          type: string
+          pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        example: isha
+      responses:
+        '200':
+          description: Get an Upanishad and its division metadata.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Work'
+        '404':
+          description: The requested resource was not found.
+  /{work}/{passage}/:
+    get:
+      operationId: getPassage
+      summary: Get one numbered passage
+      parameters:
+      - name: work
+        in: path
+        required: true
+        description: Upanishad identifier from the work catalog.
+        schema:
+          type: string
+          pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+        example: isha
+      - name: passage
+        in: path
+        required: true
+        description: One-based passage number within the work.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: Get one numbered passage.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Passage'
+        '404':
+          description: The requested resource was not found.
+components:
+  schemas:
+    WorkSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        title:
+          type: string
+      required:
+      - id
+      - language
+      - mantra_count
+      - name
+      - title
+    Work:
+      type: object
+      additionalProperties: false
+      properties:
+        adhyayas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Adhyaya'
+        closing_formula:
+          type: string
+        closing_formula_iast:
+          type: string
+        closing_invocation:
+          type: string
+        closing_invocation_iast:
+          type: string
+        id:
+          type: string
+        khandas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionSummary'
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        mundakas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mundaka'
+        name:
+          type: string
+        numbering_note:
+          type: string
+        opening_invocation:
+          type: string
+        opening_invocation_iast:
+          type: string
+        parts:
+          type: array
+          items:
+            $ref: '#/components/schemas/PartSummary'
+        prashnas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionSummary'
+        record_unit:
+          type: string
+          description: Unit used by the numbered passages of this work.
+        title:
+          type: string
+        vallis:
+          type: array
+          items:
+            $ref: '#/components/schemas/Valli'
+        veda:
+          type: string
+      required:
+      - id
+      - language
+      - mantra_count
+      - name
+      - title
+      - veda
+    Adhyaya:
+      type: object
+      additionalProperties: false
+      properties:
+        brahmanas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionSummary'
+        khandas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionSummary'
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        number:
+          type: integer
+        vallis:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionSummary'
+      required:
+      - name
+      - number
+    SectionSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        number:
+          type: integer
+      required:
+      - mantra_count
+      - name
+      - number
+    Mundaka:
+      type: object
+      additionalProperties: false
+      properties:
+        khandas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectionSummary'
+        number:
+          type: integer
+      required:
+      - khandas
+      - number
+    PartSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        first:
+          type: integer
+        last:
+          type: integer
+        name:
+          type: string
+        number:
+          type: integer
+      required:
+      - first
+      - last
+      - name
+      - number
+    Valli:
+      type: object
+      additionalProperties: false
+      properties:
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        number:
+          type: integer
+        opening_invocation:
+          type: string
+        opening_invocation_iast:
+          type: string
+      required:
+      - mantra_count
+      - name
+      - number
+    Passage:
+      type: object
+      additionalProperties: false
+      properties:
+        adhyaya:
+          type: integer
+        anuvaka:
+          type: integer
+        brahmana:
+          type: integer
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        khanda:
+          type: integer
+        kind:
+          type: string
+        language:
+          type: string
+        mundaka:
+          type: integer
+        number:
+          type: integer
+        number_in_adhyaya:
+          type: integer
+        number_in_brahmana:
+          type: integer
+        number_in_khanda:
+          type: integer
+        number_in_prashna:
+          type: integer
+        number_in_valli:
+          type: integer
+          description: Passage number within the valli.
+        prashna:
+          type: integer
+        printed_number:
+          type: integer
+          description: Number printed in the edition, when recorded.
+        text:
+          type: string
+        valli:
+          type: integer
+        work:
+          type: string
+      required:
+      - iast
+      - language
+      - number
+      - text
+      - work

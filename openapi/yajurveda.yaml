@@ -1,0 +1,258 @@
+openapi: 3.0.3
+info:
+  title: Yajurveda API
+  description: Sanskrit and IAST for the Mādhyaṃdina recension of the Vājasaneyi Saṃhitā.
+  version: 1.0.0
+servers:
+- url: https://vedicscriptures.github.io/yajurveda
+paths:
+  /:
+    get:
+      operationId: getCatalog
+      summary: List Yajurveda editions
+      responses:
+        '200':
+          description: List Yajurveda editions.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+  /madhyandina/:
+    get:
+      operationId: getEdition
+      summary: Get the Madhyandina edition and adhyaya index
+      responses:
+        '200':
+          description: Get the Madhyandina edition and adhyaya index.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Edition'
+  /madhyandina/{adhyaya}/:
+    get:
+      operationId: getAdhyaya
+      summary: Get an adhyaya with its mantras
+      parameters:
+      - name: adhyaya
+        in: path
+        required: true
+        description: Adhyaya number.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 40
+        example: 1
+      responses:
+        '200':
+          description: Get an adhyaya with its mantras.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Adhyaya'
+        '404':
+          description: The requested resource was not found.
+  /madhyandina/{adhyaya}/{mantra}/:
+    get:
+      operationId: getMantra
+      summary: Get one mantra
+      parameters:
+      - name: adhyaya
+        in: path
+        required: true
+        description: Adhyaya number.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 40
+        example: 1
+      - name: mantra
+        in: path
+        required: true
+        description: Mantra number in reading order.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: Get one mantra.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mantra'
+        '404':
+          description: The requested resource was not found.
+components:
+  schemas:
+    Catalog:
+      type: object
+      additionalProperties: false
+      properties:
+        editions:
+          type: array
+          items:
+            $ref: '#/components/schemas/EditionSummary'
+        id:
+          type: string
+        name:
+          type: string
+        title:
+          type: string
+      required:
+      - editions
+      - id
+      - name
+      - title
+    EditionSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        chapter_count:
+          type: integer
+        id:
+          type: string
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        script:
+          type: string
+        title:
+          type: string
+        tradition:
+          type: string
+      required:
+      - chapter_count
+      - id
+      - language
+      - mantra_count
+      - name
+      - script
+      - title
+      - tradition
+    Edition:
+      type: object
+      additionalProperties: false
+      properties:
+        chapter_count:
+          type: integer
+        chapters:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdhyayaSummary'
+        id:
+          type: string
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        script:
+          type: string
+        title:
+          type: string
+        tradition:
+          type: string
+      required:
+      - chapter_count
+      - chapters
+      - id
+      - language
+      - mantra_count
+      - name
+      - script
+      - title
+      - tradition
+    AdhyayaSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        mantra_count:
+          type: integer
+        number:
+          type: integer
+      required:
+      - mantra_count
+      - number
+    Adhyaya:
+      type: object
+      additionalProperties: false
+      properties:
+        adhyaya:
+          type: integer
+        edition:
+          type: string
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        mantras:
+          type: array
+          items:
+            $ref: '#/components/schemas/MantraText'
+        script:
+          type: string
+        work:
+          type: string
+      required:
+      - adhyaya
+      - edition
+      - language
+      - mantra_count
+      - mantras
+      - script
+      - work
+    MantraText:
+      type: object
+      additionalProperties: false
+      properties:
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        number:
+          type: integer
+        source_note:
+          type: string
+          description: Note on the reading in this edition.
+        text:
+          type: string
+      required:
+      - iast
+      - number
+      - text
+    Mantra:
+      type: object
+      additionalProperties: false
+      properties:
+        adhyaya:
+          type: integer
+        edition:
+          type: string
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        language:
+          type: string
+        number:
+          type: integer
+        script:
+          type: string
+        source_note:
+          type: string
+          description: Note on the reading in this edition.
+        text:
+          type: string
+        work:
+          type: string
+      required:
+      - adhyaya
+      - edition
+      - iast
+      - language
+      - number
+      - script
+      - text
+      - work

@@ -1,0 +1,387 @@
+openapi: 3.0.3
+info:
+  title: Atharvaveda API
+  description: Sanskrit, IAST, Hindi and English for the Śaunaka recension. Mantra URLs use reading order
+    within a sukta.
+  version: 1.0.0
+servers:
+- url: https://vedicscriptures.github.io/atharvaveda
+paths:
+  /:
+    get:
+      operationId: getCatalog
+      summary: List Atharvaveda editions
+      responses:
+        '200':
+          description: List Atharvaveda editions.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+  /shaunaka/:
+    get:
+      operationId: getEdition
+      summary: Get the Shaunaka edition and its kanda index
+      responses:
+        '200':
+          description: Get the Shaunaka edition and its kanda index.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Edition'
+  /shaunaka/{kanda}/:
+    get:
+      operationId: getKanda
+      summary: Get a kanda with its suktas and mantras
+      parameters:
+      - name: kanda
+        in: path
+        required: true
+        description: Kanda number.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 20
+        example: 1
+      responses:
+        '200':
+          description: Get a kanda with its suktas and mantras.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Kanda'
+        '404':
+          description: The requested resource was not found.
+  /shaunaka/{kanda}/{sukta}/:
+    get:
+      operationId: getSukta
+      summary: Get a sukta with its mantras
+      parameters:
+      - name: kanda
+        in: path
+        required: true
+        description: Kanda number.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 20
+        example: 1
+      - name: sukta
+        in: path
+        required: true
+        description: Sukta number within the parent division.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: Get a sukta with its mantras.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sukta'
+        '404':
+          description: The requested resource was not found.
+  /shaunaka/{kanda}/{sukta}/{mantra}/:
+    get:
+      operationId: getMantra
+      summary: Get one mantra by its reading position
+      parameters:
+      - name: kanda
+        in: path
+        required: true
+        description: Kanda number.
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 20
+        example: 1
+      - name: sukta
+        in: path
+        required: true
+        description: Sukta number within the parent division.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      - name: mantra
+        in: path
+        required: true
+        description: Mantra number in reading order.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: Get one mantra by its reading position.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mantra'
+        '404':
+          description: The requested resource was not found.
+components:
+  schemas:
+    Catalog:
+      type: object
+      additionalProperties: false
+      properties:
+        editions:
+          type: array
+          items:
+            $ref: '#/components/schemas/EditionSummary'
+        id:
+          type: string
+        name:
+          type: string
+        title:
+          type: string
+      required:
+      - editions
+      - id
+      - name
+      - title
+    EditionSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        kanda_count:
+          type: integer
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        script:
+          type: string
+        sukta_count:
+          type: integer
+        title:
+          type: string
+      required:
+      - id
+      - kanda_count
+      - language
+      - mantra_count
+      - name
+      - script
+      - sukta_count
+      - title
+    Edition:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        kanda_count:
+          type: integer
+        kandas:
+          type: array
+          items:
+            $ref: '#/components/schemas/KandaSummary'
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        script:
+          type: string
+        sukta_count:
+          type: integer
+        title:
+          type: string
+      required:
+      - id
+      - kanda_count
+      - kandas
+      - language
+      - mantra_count
+      - name
+      - script
+      - sukta_count
+      - title
+    KandaSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        mantra_count:
+          type: integer
+        number:
+          type: integer
+        sukta_count:
+          type: integer
+      required:
+      - mantra_count
+      - number
+      - sukta_count
+    Kanda:
+      type: object
+      additionalProperties: false
+      properties:
+        edition:
+          type: string
+        kanda:
+          type: integer
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        number:
+          type: integer
+        script:
+          type: string
+        sukta_count:
+          type: integer
+        suktas:
+          type: array
+          items:
+            $ref: '#/components/schemas/SuktaEntry'
+        work:
+          type: string
+      required:
+      - edition
+      - kanda
+      - language
+      - mantra_count
+      - number
+      - script
+      - sukta_count
+      - suktas
+      - work
+    SuktaEntry:
+      type: object
+      additionalProperties: false
+      properties:
+        alternate_sukta:
+          type: integer
+        mantras:
+          type: array
+          items:
+            $ref: '#/components/schemas/MantraText'
+        number:
+          type: integer
+      required:
+      - mantras
+      - number
+    MantraText:
+      type: object
+      additionalProperties: false
+      properties:
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        number:
+          type: integer
+        printed_number:
+          type: integer
+          nullable: true
+          description: Number printed in the edition, when recorded.
+        source_section:
+          type: integer
+        text:
+          type: string
+        translations:
+          $ref: '#/components/schemas/Translations'
+      required:
+      - iast
+      - number
+      - printed_number
+      - text
+      - translations
+    Translations:
+      type: object
+      additionalProperties: false
+      properties:
+        en:
+          type: string
+          description: English translation.
+        hi:
+          type: string
+          description: Hindi translation.
+      required:
+      - en
+      - hi
+    Sukta:
+      type: object
+      additionalProperties: false
+      properties:
+        alternate_sukta:
+          type: integer
+        edition:
+          type: string
+        kanda:
+          type: integer
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        mantras:
+          type: array
+          items:
+            $ref: '#/components/schemas/MantraText'
+        script:
+          type: string
+        sukta:
+          type: integer
+        work:
+          type: string
+      required:
+      - edition
+      - kanda
+      - language
+      - mantra_count
+      - mantras
+      - script
+      - sukta
+      - work
+    Mantra:
+      type: object
+      additionalProperties: false
+      properties:
+        alternate_sukta:
+          type: integer
+        edition:
+          type: string
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        kanda:
+          type: integer
+        language:
+          type: string
+        number:
+          type: integer
+        printed_number:
+          type: integer
+          nullable: true
+          description: Number printed in the edition, when recorded.
+        script:
+          type: string
+        source_section:
+          type: integer
+        sukta:
+          type: integer
+        text:
+          type: string
+        translations:
+          $ref: '#/components/schemas/Translations'
+        work:
+          type: string
+      required:
+      - edition
+      - iast
+      - kanda
+      - language
+      - number
+      - printed_number
+      - script
+      - sukta
+      - text
+      - translations
+      - work

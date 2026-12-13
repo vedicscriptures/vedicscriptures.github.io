@@ -49,6 +49,15 @@ def build_site(dataset, upanishads, rigveda, yajurveda, samaveda, atharvaveda):
     for name in ("LICENSE", "CODE_OF_CONDUCT.md"):
         shutil.copyfile(root / name, output / name)
 
+    for spec in (root / "openapi").glob("*.yaml"):
+        shutil.copyfile(spec, output / spec.stem / "openapi.yaml")
+    gita_spec = dataset / "openapi.yaml"
+    published_gita_spec = output / "bhagavad-gita" / "openapi.yaml"
+    if gita_spec.is_file():
+        shutil.copyfile(gita_spec, published_gita_spec)
+    else:
+        published_gita_spec.unlink(missing_ok=True)
+
     docs = output / "docs"
     if docs.exists():
         shutil.rmtree(docs)

@@ -6,14 +6,14 @@ The [library homepage](https://vedicscriptures.github.io/) links to six collecti
 
 Choose an API and endpoint to run a request, inspect the JSON response or copy the JavaScript example in the [API playground](https://vedicscriptures.github.io/#playground).
 
-| Collection | Documentation and reader |
-| --- | --- |
-| Bhagavad Gita | [Chapters, verses and translations](https://vedicscriptures.github.io/docs/bhagavad-gita/) |
-| Upanishads | [All 108 Upanishads in Muktika order](https://vedicscriptures.github.io/docs/upanishads/) |
-| Rigveda | [Mandalas and suktas](https://vedicscriptures.github.io/docs/rigveda/) |
-| Yajurveda | [Madhyandina adhyayas](https://vedicscriptures.github.io/docs/yajurveda/) |
-| Samaveda | [Kauthuma archikas](https://vedicscriptures.github.io/docs/samaveda/) |
-| Atharvaveda | [Shaunaka kandas and suktas](https://vedicscriptures.github.io/docs/atharvaveda/) |
+| Collection | Documentation and reader | OpenAPI |
+| --- | --- | --- |
+| Bhagavad Gita | [Chapters, verses and translations](https://vedicscriptures.github.io/docs/bhagavad-gita/) | [YAML](https://vedicscriptures.github.io/bhagavad-gita/openapi.yaml) |
+| Upanishads | [All 108 Upanishads in Muktika order](https://vedicscriptures.github.io/docs/upanishads/) | [YAML](https://vedicscriptures.github.io/upanishads/openapi.yaml) |
+| Rigveda | [Mandalas and suktas](https://vedicscriptures.github.io/docs/rigveda/) | [YAML](https://vedicscriptures.github.io/rigveda/openapi.yaml) |
+| Yajurveda | [Madhyandina adhyayas](https://vedicscriptures.github.io/docs/yajurveda/) | [YAML](https://vedicscriptures.github.io/yajurveda/openapi.yaml) |
+| Samaveda | [Kauthuma archikas](https://vedicscriptures.github.io/docs/samaveda/) | [YAML](https://vedicscriptures.github.io/samaveda/openapi.yaml) |
+| Atharvaveda | [Shaunaka kandas and suktas](https://vedicscriptures.github.io/docs/atharvaveda/) | [YAML](https://vedicscriptures.github.io/atharvaveda/openapi.yaml) |
 
 ## 🚀 API Reference
 
@@ -344,6 +344,15 @@ With the website, `bhagavad-gita`, `upanishads`, `rigveda`, `yajurveda`, `samave
 python3 scripts/build_site.py ../bhagavad-gita
 python3 scripts/preview.py
 ```
+
+Pages checks every generated JSON response against the schema declared for its OpenAPI route before deployment. Run the same check after building the site.
+
+```sh
+python3 -m pip install -r scripts/requirements-openapi.txt
+python3 scripts/validate_openapi.py dist
+```
+
+The contracts for the four Vedas and the Upanishads maintained here are in `openapi/`. The build copies the Bhagavad Gita contract from its dataset checkout.
 
 The workflow requires **Settings → Pages → Build and deployment → Source** to be set to **GitHub Actions**.
 

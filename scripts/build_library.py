@@ -168,6 +168,9 @@ class Collection:
         tools = '<h2>API reference</h2><p>Public HTTPS GET · JSON<br>No API key required.</p>'
         tools += f'<p>Open this resource<br>{link(raw_url, raw_url, "raw-link")}</p>'
         if not path:
+            spec = f"/{self.slug}/openapi.yaml"
+            if (self.output / spec.lstrip("/")).is_file():
+                tools += link(spec, "OpenAPI specification", "dataset-link")
             samples = "".join(f'<li><span>{label}</span>{link("/"+p+"/", "/"+p+"/", "raw-link")}</li>'
                               for label, p in EXAMPLES[self.slug] if p != raw)
             tools += f'<ul class="sample-links">{samples}</ul>'

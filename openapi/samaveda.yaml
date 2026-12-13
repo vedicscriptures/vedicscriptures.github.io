@@ -1,0 +1,280 @@
+openapi: 3.0.3
+info:
+  title: Samaveda API
+  description: Sanskrit and IAST for the Kauthuma recension. Mantra numbers continue from Pūrvārcika into
+    Uttarārcika.
+  version: 1.0.0
+servers:
+- url: https://vedicscriptures.github.io/samaveda
+paths:
+  /:
+    get:
+      operationId: getCatalog
+      summary: List Samaveda editions
+      responses:
+        '200':
+          description: List Samaveda editions.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Catalog'
+  /kauthuma/:
+    get:
+      operationId: getEdition
+      summary: Get the Kauthuma edition and its archika index
+      responses:
+        '200':
+          description: Get the Kauthuma edition and its archika index.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Edition'
+  /kauthuma/{archika}/:
+    get:
+      operationId: getArchika
+      summary: Get an archika with its mantras
+      parameters:
+      - name: archika
+        in: path
+        required: true
+        description: Kauthuma archika identifier.
+        schema:
+          type: string
+          enum:
+          - purvarchika
+          - uttararchika
+        example: purvarchika
+      responses:
+        '200':
+          description: Get an archika with its mantras.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Archika'
+        '404':
+          description: The requested resource was not found.
+  /kauthuma/{archika}/{mantra}/:
+    get:
+      operationId: getMantra
+      summary: Get one continuously numbered mantra
+      parameters:
+      - name: archika
+        in: path
+        required: true
+        description: Kauthuma archika identifier.
+        schema:
+          type: string
+          enum:
+          - purvarchika
+          - uttararchika
+        example: purvarchika
+      - name: mantra
+        in: path
+        required: true
+        description: Continuous mantra number across both archikas. Uttararchika begins at 651.
+        schema:
+          type: integer
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: Get one continuously numbered mantra.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mantra'
+        '404':
+          description: The requested resource was not found.
+components:
+  schemas:
+    Catalog:
+      type: object
+      additionalProperties: false
+      properties:
+        editions:
+          type: array
+          items:
+            $ref: '#/components/schemas/EditionSummary'
+        id:
+          type: string
+        name:
+          type: string
+        title:
+          type: string
+      required:
+      - editions
+      - id
+      - name
+      - title
+    EditionSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        script:
+          type: string
+        title:
+          type: string
+      required:
+      - id
+      - language
+      - mantra_count
+      - name
+      - script
+      - title
+    Edition:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        language:
+          type: string
+        mantra_count:
+          type: integer
+        name:
+          type: string
+        parts:
+          type: array
+          items:
+            $ref: '#/components/schemas/PartSummary'
+        script:
+          type: string
+        title:
+          type: string
+      required:
+      - id
+      - language
+      - mantra_count
+      - name
+      - parts
+      - script
+      - title
+    PartSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        first_mantra:
+          type: integer
+          description: First globally numbered mantra in this division.
+        id:
+          type: string
+        last_mantra:
+          type: integer
+          description: Last globally numbered mantra in this division.
+        mantra_count:
+          type: integer
+        name:
+          type: string
+      required:
+      - first_mantra
+      - id
+      - last_mantra
+      - mantra_count
+      - name
+    Archika:
+      type: object
+      additionalProperties: false
+      properties:
+        edition:
+          type: string
+        first_mantra:
+          type: integer
+          description: First globally numbered mantra in this division.
+        id:
+          type: string
+        language:
+          type: string
+        last_mantra:
+          type: integer
+          description: Last globally numbered mantra in this division.
+        mantra_count:
+          type: integer
+        mantras:
+          type: array
+          items:
+            $ref: '#/components/schemas/MantraText'
+        name:
+          type: string
+        part:
+          type: string
+        script:
+          type: string
+        work:
+          type: string
+      required:
+      - edition
+      - first_mantra
+      - id
+      - language
+      - last_mantra
+      - mantra_count
+      - mantras
+      - name
+      - part
+      - script
+      - work
+    MantraText:
+      type: object
+      additionalProperties: false
+      properties:
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        local_number:
+          type: integer
+          description: Number within the archika group as printed.
+        number:
+          type: integer
+        source_note:
+          type: string
+          description: Note on the reading in this edition.
+        text:
+          type: string
+      required:
+      - iast
+      - number
+      - text
+    Mantra:
+      type: object
+      additionalProperties: false
+      properties:
+        edition:
+          type: string
+        iast:
+          type: string
+          description: Sanskrit transliterated into IAST.
+        language:
+          type: string
+        local_number:
+          type: integer
+          description: Number within the archika group as printed.
+        number:
+          type: integer
+        part:
+          type: string
+        script:
+          type: string
+        source_note:
+          type: string
+          description: Note on the reading in this edition.
+        text:
+          type: string
+        work:
+          type: string
+      required:
+      - edition
+      - iast
+      - language
+      - number
+      - part
+      - script
+      - text
+      - work

@@ -84,6 +84,16 @@ jobs:
           python3 website/scripts/build_site.py dataset --upanishads upanishads --rigveda rigveda --yajurveda yajurveda --samaveda samaveda --atharvaveda atharvaveda
           cp website/upanishads-release.json website/dist/assets/upanishads-release.json
 
+      - name: Set up OpenAPI validation
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Validate OpenAPI responses
+        run: |
+          python -m pip install -r website/scripts/requirements-openapi.txt
+          python website/scripts/validate_openapi.py website/dist
+
       - name: Verify published files
         working-directory: website/dist
         run: |
