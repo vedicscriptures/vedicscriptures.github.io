@@ -15,6 +15,10 @@ Choose an API and endpoint to run a request, inspect the JSON response or copy t
 | Samaveda | [Kauthuma archikas](https://vedicscriptures.github.io/docs/samaveda/) | [YAML](https://vedicscriptures.github.io/samaveda/openapi.yaml) |
 | Atharvaveda | [Shaunaka kandas and suktas](https://vedicscriptures.github.io/docs/atharvaveda/) | [YAML](https://vedicscriptures.github.io/atharvaveda/openapi.yaml) |
 
+## MCP server
+
+Connect an MCP client to all six APIs through the [Vedic Scriptures MCP server](mcp-server/README.md). The setup guide includes the stdio configuration and a live smoke test.
+
 ## 🚀 API Reference
 
 ### Languages and translation editions
