@@ -58,6 +58,11 @@
 .developer-example h3,.developer-reference h3 { font-size:26px; }
 .developer-example p,.developer-reference > p { margin:8px 0 14px; color:var(--muted); font-size:14px; }
 .developer-example pre { overflow:auto; margin:0; padding:16px; border-radius:4px; background:#242d28; color:#f1e1bf; font:13px/1.65 var(--mono); }
+.playground .console pre { scrollbar-color:#748478 #2c362f; scrollbar-width:thin; }
+.playground .console pre::-webkit-scrollbar { width:9px; height:9px; }
+.playground .console pre::-webkit-scrollbar-track,.playground .console pre::-webkit-scrollbar-corner { background:#2c362f; }
+.playground .console pre::-webkit-scrollbar-thumb { background:#748478; border:2px solid #2c362f; border-radius:9px; }
+.playground .console pre::-webkit-scrollbar-thumb:hover { background:#9aa99b; }
 .api-spec-list { list-style:none; margin:0; padding:0; }
 .api-spec-list li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--rule); }
 .api-spec-list a { color:var(--rust); font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
