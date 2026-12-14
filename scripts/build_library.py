@@ -38,6 +38,21 @@ FIELDS = {
     "atharvaveda": "Use /atharvaveda/shaunaka/{kanda}/{sukta}/{mantra}/. The final number is the reading position within the sukta. The printed_number field preserves the printed label and is null for unnumbered stanzas. All 5,933 mantras include Hindi and English under translations.hi and translations.en. The dataset README identifies the editions by Trivedi, Whitney and Griffith and the project translations for variant passages.",
 }
 
+GITA_MIGRATION = """<section class="schema-guide" id="migration">
+  <h2>Migrating from the legacy API</h2>
+  <p>Use <code>https://vedicscriptures.github.io</code> as the host and update the request path as shown below.
+    Replace <code>{chapter}</code> and <code>{verse}</code> with numbers and include the trailing slash.</p>
+  <ul class="migration-routes">
+    <li><strong>List chapters</strong> · <code>/chapters/</code> → <code>/bhagavad-gita/</code></li>
+    <li><strong>Get a chapter</strong> · <code>/chapter/{chapter}/</code> → <code>/bhagavad-gita/{chapter}/</code></li>
+    <li><strong>Get a verse</strong> · <code>/slok/{chapter}/{verse}/</code> → <code>/bhagavad-gita/{chapter}/{verse}/</code></li>
+  </ul>
+  <p>Update documentation links from <code>docs.bhagavadgitaapi.in</code> to this page.
+    For JSON requests to <code>bhagavadgitaapi.in</code>, update both the host and path.</p>
+  <p>The legacy JSON routes on <code>vedicscriptures.github.io</code> still return the same payloads.
+    Try <a href="/?resource=bhagavad-gita/1/1#playground">chapter 1, verse 1 in the playground</a>.</p>
+</section>"""
+
 
 def link(url, label, css=""):
     return f'<a class="{css}" href="{escape(url)}">{escape(label)}</a>'
@@ -174,6 +189,8 @@ class Collection:
             samples = "".join(f'<li><span>{label}</span>{link("/"+p+"/", "/"+p+"/", "raw-link")}</li>'
                               for label, p in EXAMPLES[self.slug] if p != raw)
             tools += f'<ul class="sample-links">{samples}</ul>'
+            if self.slug == "bhagavad-gita":
+                tools += f'<p>{link("#migration", "Migrating from the legacy API")}</p>'
         example = EXAMPLES[self.slug][-1][1] if not path else raw
         tools += (f'<details><summary>JavaScript example</summary><pre><code>const response = await fetch(\n'
                   f'  "{BASE}/{example}/"\n);\nconst data = await response.json();</code></pre></details>')
@@ -201,6 +218,8 @@ class Collection:
     def landing(self, counts, heading, links):
         self.counts = counts
         reference = f'<section class="schema-guide"><h2>Using the API</h2><p>{escape(FIELDS[self.slug])}</p></section>'
+        if self.slug == "bhagavad-gita":
+            reference += GITA_MIGRATION
         self.publish("", self.name, f'{self.description} {counts}.', grid(heading, links) + reference, self.root)
 
     def card(self):

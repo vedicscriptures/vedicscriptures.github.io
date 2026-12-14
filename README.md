@@ -48,6 +48,8 @@ To regenerate the canonical IAST fields after a Sanskrit import, install `indic-
 | `/bhagavad-gita/:ch/` | Metadata for one chapter | [Chapter 1](https://vedicscriptures.github.io/bhagavad-gita/1/) |
 | `/bhagavad-gita/:ch/:sl/` | One Sanskrit verse, transliteration and commentaries | [Chapter 1, verse 1](https://vedicscriptures.github.io/bhagavad-gita/1/1/) |
 
+See the [Bhagavad Gita API migration guide](https://vedicscriptures.github.io/docs/bhagavad-gita/#migration) for the legacy route mappings and how to update clients that use `bhagavadgitaapi.in`.
+
 <a id="get-slokchsl"></a>
 
 ## GET /bhagavad-gita/:ch/:sl/
