@@ -3,6 +3,7 @@
 import re
 
 from build_api import numbered, read_record, write_index
+from dataset_tree import read_tree
 
 
 def validate_sections(sections, unit, mantras, path, local_field=None):
@@ -12,7 +13,7 @@ def validate_sections(sections, unit, mantras, path, local_field=None):
         count = section["mantra_count"]
         if type(count) is not int or count < 1 or offset + count > len(mantras):
             raise ValueError(f"Invalid size for {unit} {number} in {path}")
-        for local, mantra in enumerate(mantras[offset:offset + count], start=1):
+        for local, mantra in enumerate(mantras[offset : offset + count], start=1):
             if (mantra[unit], mantra[local_field]) != (number, local):
                 raise ValueError(f"Expected {unit} {number}, mantra {local} in {path}")
         offset += count
@@ -26,10 +27,18 @@ def validate_nested_sections(chapters, chapter_unit, section_unit, mantras, path
         for number, section in numbered(parent[section_unit + "s"], section_unit):
             count = section["mantra_count"]
             if type(count) is not int or count < 1 or offset + count > len(mantras):
-                raise ValueError(f"Invalid size for {section_unit} {chapter}.{number} in {path}")
-            for local, mantra in enumerate(mantras[offset:offset + count], 1):
-                if (mantra[chapter_unit], mantra[section_unit], mantra[f"number_in_{section_unit}"]) != (chapter, number, local):
-                    raise ValueError(f"Expected mantra {chapter}.{number}.{local} in {path}")
+                raise ValueError(
+                    f"Invalid size for {section_unit} {chapter}.{number} in {path}"
+                )
+            for local, mantra in enumerate(mantras[offset : offset + count], 1):
+                if (
+                    mantra[chapter_unit],
+                    mantra[section_unit],
+                    mantra[f"number_in_{section_unit}"],
+                ) != (chapter, number, local):
+                    raise ValueError(
+                        f"Expected mantra {chapter}.{number}.{local} in {path}"
+                    )
             offset += count
     if offset != len(mantras):
         raise ValueError(f"Sections do not cover every mantra in {path}")
@@ -49,27 +58,36 @@ def validate_adhyayas(chapters, mantras, path):
         if "khandas" in chapter:
             validate_sections(chapter["khandas"], "khanda", rows, path)
         elif any("khanda" in row or "number_in_khanda" in row for row in rows):
-            raise ValueError(f"Unexpected khanda in adhyaya {chapter['number']} in {path}")
+            raise ValueError(
+                f"Unexpected khanda in adhyaya {chapter['number']} in {path}"
+            )
         start = end
 
 
 def build_upanishads(dataset, output):
-    files = sorted((dataset / "texts").glob("*.json"))
+    split = (dataset / "data").is_dir()
+    directory = dataset / ("data" if split else "texts")
+    files = sorted(directory.glob("*/index.json" if split else "*.json"))
     if not files:
-        raise ValueError(f"No Upanishad records found in {dataset / 'texts'}")
+        raise ValueError(f"No Upanishad records found in {directory}")
+    by_id = {path.parent.name if split else path.stem: path for path in files}
     order_path = dataset / "catalog.json"
     if order_path.exists():
         order = read_record(order_path)
-        by_id = {path.stem: path for path in files}
-        if not isinstance(order, list) or len(order) != len(files) or set(order) != by_id.keys():
+        if (
+            not isinstance(order, list)
+            or len(order) != len(files)
+            or set(order) != by_id.keys()
+        ):
             raise ValueError(f"Expected each work exactly once in {order_path}")
-        files = [by_id[slug] for slug in order]
+    else:
+        order = list(by_id)
 
     catalog = []
-    for path in files:
-        work = read_record(path)
-        slug = work["id"]
-        if slug != path.stem or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+    for slug in order:
+        path = by_id[slug]
+        work = read_tree(path, ("mantras",)) if split else read_record(path)
+        if slug != work["id"] or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
             raise ValueError(f"Invalid work identifier in {path}")
         mantras = work.pop("mantras")
         if not mantras or len(mantras) != work["mantra_count"]:
@@ -79,18 +97,33 @@ def build_upanishads(dataset, output):
         if "prashnas" in work:
             validate_sections(work["prashnas"], "prashna", mantras, path)
         if "vallis" in work:
-            validate_sections(work["vallis"], "valli", mantras, path, local_field="anuvaka")
+            validate_sections(
+                work["vallis"], "valli", mantras, path, local_field="anuvaka"
+            )
         if "adhyayas" in work:
             validate_adhyayas(work["adhyayas"], mantras, path)
         if "mundakas" in work:
-            validate_nested_sections(work["mundakas"], "mundaka", "khanda", mantras, path)
+            validate_nested_sections(
+                work["mundakas"], "mundaka", "khanda", mantras, path
+            )
         for number, mantra in enumerate(mantras, start=1):
-            if type(mantra["number"]) is not int or mantra["number"] != number or not mantra["text"].strip():
+            if (
+                type(mantra["number"]) is not int
+                or mantra["number"] != number
+                or not mantra["text"].strip()
+            ):
                 raise ValueError(f"Expected mantra {number} in {path}")
             record = {"work": slug, "language": work["language"], **mantra}
             write_index(output / slug / str(number), record)
         write_index(output / slug, work)
-        catalog.append({key: work[key] for key in ("id", "title", "name", "language", "mantra_count")})
+        catalog.append(
+            {
+                key: work[key]
+                for key in ("id", "title", "name", "language", "mantra_count")
+            }
+        )
 
     write_index(output, catalog)
-    print(f"Generated {len(catalog)} Upanishad work(s) and {sum(w['mantra_count'] for w in catalog)} records")
+    print(
+        f"Generated {len(catalog)} Upanishad work(s) and {sum(w['mantra_count'] for w in catalog)} records"
+    )

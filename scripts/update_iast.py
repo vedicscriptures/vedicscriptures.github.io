@@ -48,7 +48,12 @@ def forms(record):
 
 def update(dataset, check):
     count = 0
-    for pattern in PATTERNS[dataset.name]:
+    patterns = (
+        ("data/**/index.json",)
+        if (dataset / "data").is_dir()
+        else PATTERNS[dataset.name]
+    )
+    for pattern in patterns:
         paths = sorted(dataset.glob(pattern))
         if not paths:
             raise ValueError(f"No files match {pattern} in {dataset}")
@@ -60,19 +65,27 @@ def update(dataset, check):
                 value = romanize(row[source])
                 if row.get(field) != value:
                     if check:
-                        raise ValueError(f"{path}: missing or stale {field} at {row.get('number', source)}")
+                        raise ValueError(
+                            f"{path}: missing or stale {field} at {row.get('number', source)}"
+                        )
                     row[field] = value
                     changed = True
             if changed:
-                indent = 4 if dataset.name == "bhagavad-gita" else 2
-                path.write_text(json.dumps(data, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+                path.write_text(
+                    json.dumps(data, ensure_ascii=False, indent=4) + "\n",
+                    encoding="utf-8",
+                )
     return count
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("datasets", nargs="+", type=Path, help="Canonical dataset checkout(s)")
-    parser.add_argument("--check", action="store_true", help="Fail on missing or out-of-date IAST")
+    parser.add_argument(
+        "datasets", nargs="+", type=Path, help="Canonical dataset checkout(s)"
+    )
+    parser.add_argument(
+        "--check", action="store_true", help="Fail on missing or out-of-date IAST"
+    )
     args = parser.parse_args()
     for dataset in args.datasets:
         print(f"{dataset.name}: {update(dataset, args.check)} IAST fields")
