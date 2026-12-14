@@ -1,0 +1,13 @@
+Vedic Scriptures AI usage information
+
+Website: https://vedicscriptures.github.io/
+API documentation and OpenAPI index: https://vedicscriptures.github.io/llms.txt
+Crawler instructions: https://vedicscriptures.github.io/robots.txt
+Dataset licenses and edition notes: https://github.com/vedicscriptures#license
+
+The public JSON APIs support HTTPS GET requests and require no API key.
+Identify the collection and passage when citing a record. For translations
+and commentaries, retain the author or translator credit supplied by the
+API or dataset documentation.
+
+The applicable dataset license and edition terms govern reuse.

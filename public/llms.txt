@@ -1,0 +1,30 @@
+# Vedic Scriptures
+
+> Sanskrit scripture readers and public JSON APIs for the Bhagavad Gita, Rigveda, Yajurveda, Samaveda, Atharvaveda and Upanishads.
+
+The APIs use HTTPS GET and require no API key. Use the OpenAPI documents for endpoint paths and response fields. Translation coverage varies by collection.
+
+## Readers and API documentation
+
+- [Bhagavad Gita](https://vedicscriptures.github.io/docs/bhagavad-gita/): Chapters, verses, translations and commentaries.
+- [Rigveda](https://vedicscriptures.github.io/docs/rigveda/): Mandalas, suktas and mantras.
+- [Yajurveda](https://vedicscriptures.github.io/docs/yajurveda/): Madhyandina Shukla Yajurveda chapters and mantras.
+- [Samaveda](https://vedicscriptures.github.io/docs/samaveda/): Kauthuma Purvarchika and Uttararchika mantras.
+- [Atharvaveda](https://vedicscriptures.github.io/docs/atharvaveda/): Shaunaka kandas, suktas and mantras.
+- [Upanishads](https://vedicscriptures.github.io/docs/upanishads/): 108 works in Muktika order.
+
+## OpenAPI specifications
+
+- [Bhagavad Gita](https://vedicscriptures.github.io/bhagavad-gita/openapi.yaml)
+- [Rigveda](https://vedicscriptures.github.io/rigveda/openapi.yaml)
+- [Yajurveda](https://vedicscriptures.github.io/yajurveda/openapi.yaml)
+- [Samaveda](https://vedicscriptures.github.io/samaveda/openapi.yaml)
+- [Atharvaveda](https://vedicscriptures.github.io/atharvaveda/openapi.yaml)
+- [Upanishads](https://vedicscriptures.github.io/upanishads/openapi.yaml)
+
+## Optional
+
+- [API playground](https://vedicscriptures.github.io/#playground): Try requests and inspect JSON responses and schemas.
+- [Datasets and licenses](https://github.com/vedicscriptures#license): Find the license and edition notes for each collection.
+- [MCP server setup](https://github.com/vedicscriptures/vedicscriptures.github.io/tree/main/mcp-server): Connect an MCP client to the APIs.
+- [AI usage information](https://vedicscriptures.github.io/ai.txt): Find access, attribution and reuse information.
