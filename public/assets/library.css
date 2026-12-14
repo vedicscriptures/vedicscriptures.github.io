@@ -49,4 +49,25 @@
 
 .reading-page h1, .page-body h2, .section-link strong { overflow-wrap:anywhere; }
 
+.developer-docs { border-top:1px solid var(--rule); padding-block:42px 55px; }
+.developer-heading { display:flex; align-items:end; justify-content:space-between; gap:2rem; margin-bottom:22px; }
+.developer-heading h2 { margin-top:5px; }
+.developer-heading > p { max-width:52ch; color:var(--muted); }
+.developer-kicker { color:var(--rust); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.developer-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); gap:18px; align-items:start; }
+.developer-example,.developer-reference { padding:22px; border:1px solid var(--rule); background:#f7f3e9; }
+.developer-example h3,.developer-reference h3 { font-size:26px; }
+.developer-example p,.developer-reference > p { margin:8px 0 14px; color:var(--muted); font-size:14px; }
+.developer-example pre { overflow:auto; margin:0; padding:16px; border-radius:4px; background:#242d28; color:#f1e1bf; font:13px/1.65 var(--mono); }
+.playground .console pre { scrollbar-color:#748478 #2c362f; scrollbar-width:thin; }
+.playground .console pre::-webkit-scrollbar { width:9px; height:9px; }
+.playground .console pre::-webkit-scrollbar-track,.playground .console pre::-webkit-scrollbar-corner { background:#2c362f; }
+.playground .console pre::-webkit-scrollbar-thumb { background:#748478; border:2px solid #2c362f; border-radius:9px; }
+.playground .console pre::-webkit-scrollbar-thumb:hover { background:#9aa99b; }
+.api-spec-list { list-style:none; margin:0; padding:0; }
+.api-spec-list li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--rule); }
+.api-spec-list a { color:var(--rust); font-size:13px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.api-spec-list a:hover { text-decoration:underline; text-underline-offset:3px; }
+
 @media (max-width:600px) { .volume-head:has(.collection-cover) { flex-direction:column; align-items:flex-start; } .collection-cover { width:100%; max-width:360px; } }
+@media(max-width:670px) { .developer-docs { padding-block:28px 36px; }.developer-heading { display:block; }.developer-heading > p { margin-top:10px; }.developer-grid { grid-template-columns:1fr; }.developer-example,.developer-reference { padding:17px; } }

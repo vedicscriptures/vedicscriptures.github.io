@@ -18,8 +18,10 @@ class PagesHandler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
-    port = parser.parse_args().port
-    site = Path(__file__).resolve().parents[1] / "dist"
+    parser.add_argument("--directory", type=Path, default=Path(__file__).resolve().parents[1] / "dist")
+    args = parser.parse_args()
+    port = args.port
+    site = args.directory.resolve()
     handler = partial(PagesHandler, directory=str(site))
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
         print(f"Preview at http://127.0.0.1:{server.server_port}/", flush=True)

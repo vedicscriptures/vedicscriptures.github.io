@@ -4,7 +4,7 @@
 
 The [library homepage](https://vedicscriptures.github.io/) links to six collections. Each collection has endpoint documentation, links to public JSON and reading pages for its chapters, hymns or works. All endpoints accept HTTPS GET requests without an API key.
 
-Choose an API and endpoint to run a request, inspect the JSON response or copy the JavaScript example in the [API playground](https://vedicscriptures.github.io/#playground).
+Choose an API and endpoint to run a request, inspect its JSON response, copy the JavaScript example or view its OpenAPI response schema in the [API playground](https://vedicscriptures.github.io/#playground).
 
 | Collection | Documentation and reader | OpenAPI |
 | --- | --- | --- |
@@ -347,18 +347,26 @@ The site reads Gita, Rigveda, Yajurveda, Samaveda and Atharvaveda from their res
 With the website, `bhagavad-gita`, `upanishads`, `rigveda`, `yajurveda`, `samaveda` and `atharvaveda` repositories checked out side by side, run these commands from the website repository and open `http://127.0.0.1:8000`. The preview serves the same directory URLs and `index.json` files as Pages. The build generates the random-verse redirects at `/slok/` and `/slok/<chapter>/` from the Gita dataset’s verse counts.
 
 ```sh
+python3 -m pip install -r scripts/requirements-openapi.txt
 python3 scripts/build_site.py ../bhagavad-gita
 python3 scripts/preview.py
+```
+
+For a local Bhagavad Gita-only preview without the other collection repositories:
+
+```sh
+python3 -m pip install -r scripts/requirements-openapi.txt
+python3 scripts/build_bhagavad_gita.py ../bhagavad-gita dist-gita
+python3 scripts/preview.py --directory dist-gita
 ```
 
 Pages checks every generated JSON response against the schema declared for its OpenAPI route before deployment. Run the same check after building the site.
 
 ```sh
-python3 -m pip install -r scripts/requirements-openapi.txt
 python3 scripts/validate_openapi.py dist
 ```
 
-The contracts for the four Vedas and the Upanishads maintained here are in `openapi/`. The build copies the Bhagavad Gita contract from its dataset checkout.
+The OpenAPI contracts for all six collections are in `openapi/`. The Bhagavad Gita dataset checkout carries a matching copy for the full-site build.
 
 The workflow requires **Settings → Pages → Build and deployment → Source** to be set to **GitHub Actions**.
 

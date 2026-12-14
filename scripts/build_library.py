@@ -5,6 +5,8 @@ from html import escape
 from pathlib import Path
 from string import Template
 
+import yaml
+
 from build_api import read_record
 
 
@@ -76,6 +78,62 @@ def section_range_links(sections, first=1):
         links.append((f"#verse-{first}", section["name"], f"Records {first}–{last}"))
         first = last + 1
     return links
+
+
+def resolve_openapi_schema(schema, spec, references=()):
+    if isinstance(schema, list):
+        return [resolve_openapi_schema(item, spec, references) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+
+    reference = schema.get("$ref")
+    if reference:
+        if not reference.startswith("#/"):
+            raise ValueError(f"Unsupported OpenAPI schema reference: {reference}")
+        target = spec
+        for part in reference[2:].split("/"):
+            target = target[part.replace("~1", "/").replace("~0", "~")]
+        if reference in references:
+            return {"$ref": reference}
+        resolved = resolve_openapi_schema(target, spec, references + (reference,))
+        if not isinstance(resolved, dict):
+            raise ValueError(f"OpenAPI schema reference is not an object: {reference}")
+        siblings = {key: value for key, value in schema.items() if key != "$ref"}
+        return {**resolved, **resolve_openapi_schema(siblings, spec, references)}
+
+    return {
+        key: resolve_openapi_schema(value, spec, references)
+        for key, value in schema.items()
+    }
+
+
+def response_schemas(output, slug):
+    examples = EXAMPLES[slug]
+    spec_file = output / slug / "openapi.yaml"
+    if not spec_file.is_file():
+        if slug == "bhagavad-gita":
+            return [None] * len(examples)
+        raise FileNotFoundError(f"Missing OpenAPI specification: {spec_file}")
+
+    spec = yaml.safe_load(spec_file.read_text(encoding="utf-8"))
+    schemas = []
+    for _, example in examples:
+        concrete = example[len(slug):]
+        route = f"/{concrete.strip('/')}/" if concrete.strip("/") else "/"
+        concrete_parts = route.strip("/").split("/") if route != "/" else []
+        matches = []
+        for template, path_item in spec["paths"].items():
+            template_parts = template.strip("/").split("/") if template != "/" else []
+            if len(template_parts) == len(concrete_parts) and all(
+                part.startswith("{") and part.endswith("}") or part == value
+                for part, value in zip(template_parts, concrete_parts)
+            ):
+                matches.append(path_item)
+        if len(matches) != 1:
+            raise ValueError(f"{spec_file}: expected one OpenAPI route for {route}, found {len(matches)}")
+        schema = matches[0]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+        schemas.append(resolve_openapi_schema(schema, spec))
+    return schemas
 
 
 def jump(first, last):
@@ -369,10 +427,10 @@ def samaveda(c):
     c.landing(f'{len(parts)} archikas · {edition["mantra_count"]:,} mantras', "Archikas", parts)
 
 
-def build_library(output):
+def build_library(output, slugs=None):
     pages, cards = [], []
     playground = {}
-    for slug in COLLECTIONS:
+    for slug in slugs or COLLECTIONS:
         collection = Collection(slug, output, pages)
         if slug == "rigveda":
             hymns(collection, "Mandala", "mandalas")
@@ -385,6 +443,7 @@ def build_library(output):
         playground[slug] = {
             "name": collection.name, "endpoints": [label for label, _ in EXAMPLES[slug]],
             "choices": collection.choices,
+            "schemas": response_schemas(output, slug),
         }
     (output / "assets" / "playground-index.json").write_text(
         json.dumps(playground, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

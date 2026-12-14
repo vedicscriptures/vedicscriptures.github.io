@@ -21,9 +21,12 @@ function route() {
 
 function renderCode() {
   const sample = `const response = await fetch(\n  "${new URL(requestUrl.textContent.slice(1), siteUrl)}"\n);\nconst data = await response.json();\nconsole.log(data);`;
-  code.textContent = view === "js" ? sample : responseText;
+  const schema = catalog?.[api.value]?.schemas?.[Number(endpoint.value)];
+  const schemaText = schema ? JSON.stringify(schema, null, 2) : "No OpenAPI schema is available for this endpoint.";
+  code.textContent = view === "js" ? sample : view === "schema" ? schemaText : responseText;
   byId("response-view").setAttribute("aria-pressed", String(view === "response"));
   byId("js-view").setAttribute("aria-pressed", String(view === "js"));
+  byId("schema-view").setAttribute("aria-pressed", String(view === "schema"));
   byId("copy").textContent = "Copy";
 }
 
@@ -115,7 +118,7 @@ function selectBookmark() {
 async function initialize() {
   byId("run").disabled = true;
   try {
-    const result = await fetch(new URL("assets/playground-index.json", apiBase));
+    const result = await fetch(new URL("assets/playground-index.json?v=2", apiBase));
     if (!result.ok) throw new Error(`HTTP ${result.status}`);
     catalog = await result.json();
     api.replaceChildren(...Object.entries(catalog).map(([slug, item]) => new Option(item.name, slug)));
@@ -153,6 +156,7 @@ window.addEventListener("hashchange", () => {
 });
 byId("response-view").addEventListener("click", () => { view = "response"; renderCode(); });
 byId("js-view").addEventListener("click", () => { view = "js"; renderCode(); });
+byId("schema-view").addEventListener("click", () => { view = "schema"; renderCode(); });
 byId("copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(code.textContent);

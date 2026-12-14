@@ -1,4 +1,5 @@
 /dist/
+/dist-gita/
 /scripts/__pycache__/
 /chapter/*/index.json
 /chapters/index.json
