@@ -354,7 +354,7 @@ For a local Bhagavad Gita-only preview without the other collection repositories
 
 ```sh
 python3 -m pip install -r scripts/requirements-openapi.txt
-python3 scripts/build_bhagavad_gita.py ../bhagavad-gita
+python3 scripts/build_bhagavad_gita.py ../bhagavad-gita dist-gita
 python3 scripts/preview.py --directory dist-gita
 ```
 

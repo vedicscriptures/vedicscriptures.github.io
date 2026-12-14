@@ -10,11 +10,8 @@ from build_library import build_library
 from build_site import SearchText
 
 
-def build_bhagavad_gita(dataset):
+def build_bhagavad_gita(dataset, output):
     root = Path(__file__).resolve().parents[1]
-    output = root / "dist-gita"
-    if output.exists():
-        shutil.rmtree(output)
 
     build_api(dataset, output)
     shutil.copytree(root / "public", output, dirs_exist_ok=True)
@@ -51,5 +48,6 @@ def build_bhagavad_gita(dataset):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", type=Path, help="Path to the bhagavad-gita checkout")
+    parser.add_argument("output", type=Path, help="Directory for the generated Gita-only site")
     args = parser.parse_args()
-    build_bhagavad_gita(args.dataset)
+    build_bhagavad_gita(args.dataset, args.output)
