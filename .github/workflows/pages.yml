@@ -1,182 +1,182 @@
 name: Build and deploy the Vedic Scriptures APIs
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
-  queue: max
+    group: pages-${{ github.ref }}
+    queue: max
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out the website
-        uses: actions/checkout@v6
-        with:
-          path: website
-          persist-credentials: false
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out the website
+              uses: actions/checkout@v6
+              with:
+                  path: website
+                  persist-credentials: false
 
-      - name: Check out the Bhagavad Gita dataset
-        uses: actions/checkout@v6
-        with:
-          repository: vedicscriptures/bhagavad-gita
-          ref: main
-          path: dataset
-          persist-credentials: false
+            - name: Check out the Bhagavad Gita dataset
+              uses: actions/checkout@v6
+              with:
+                  repository: vedicscriptures/bhagavad-gita
+                  ref: main
+                  path: dataset
+                  persist-credentials: false
 
-      - name: Read the published Upanishads revision
-        id: upanishads
-        run: |
-          sha=$(jq -er '.commit | select(test("^[0-9a-f]{40}$"))' website/upanishads-release.json)
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+            - name: Read the published Upanishads revision
+              id: upanishads
+              run: |
+                  sha=$(jq -er '.commit | select(test("^[0-9a-f]{40}$"))' website/upanishads-release.json)
+                  echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-      - name: Check out the Upanishads dataset
-        uses: actions/checkout@v6
-        with:
-          repository: vedicscriptures/upanishads
-          ref: ${{ steps.upanishads.outputs.sha }}
-          path: upanishads
-          persist-credentials: false
+            - name: Check out the Upanishads dataset
+              uses: actions/checkout@v6
+              with:
+                  repository: vedicscriptures/upanishads
+                  ref: ${{ steps.upanishads.outputs.sha }}
+                  path: upanishads
+                  persist-credentials: false
 
-      - name: Check out the Rigveda dataset
-        uses: actions/checkout@v6
-        with:
-          repository: vedicscriptures/rigveda
-          ref: main
-          path: rigveda
-          persist-credentials: false
+            - name: Check out the Rigveda dataset
+              uses: actions/checkout@v6
+              with:
+                  repository: vedicscriptures/rigveda
+                  ref: main
+                  path: rigveda
+                  persist-credentials: false
 
-      - name: Check out the Yajurveda dataset
-        uses: actions/checkout@v6
-        with:
-          repository: vedicscriptures/yajurveda
-          ref: main
-          path: yajurveda
-          persist-credentials: false
+            - name: Check out the Yajurveda dataset
+              uses: actions/checkout@v6
+              with:
+                  repository: vedicscriptures/yajurveda
+                  ref: main
+                  path: yajurveda
+                  persist-credentials: false
 
-      - name: Check out the Samaveda dataset
-        uses: actions/checkout@v6
-        with:
-          repository: vedicscriptures/samaveda
-          ref: main
-          path: samaveda
-          persist-credentials: false
+            - name: Check out the Samaveda dataset
+              uses: actions/checkout@v6
+              with:
+                  repository: vedicscriptures/samaveda
+                  ref: main
+                  path: samaveda
+                  persist-credentials: false
 
-      - name: Check out the Atharvaveda dataset
-        uses: actions/checkout@v6
-        with:
-          repository: vedicscriptures/atharvaveda
-          ref: main
-          path: atharvaveda
-          persist-credentials: false
+            - name: Check out the Atharvaveda dataset
+              uses: actions/checkout@v6
+              with:
+                  repository: vedicscriptures/atharvaveda
+                  ref: main
+                  path: atharvaveda
+                  persist-credentials: false
 
-      - name: Set up OpenAPI tooling
-        uses: actions/setup-python@v7.1.0
-        with:
-          python-version: "3.11"
+            - name: Set up OpenAPI tooling
+              uses: actions/setup-python@v7.1.0
+              with:
+                  python-version: "3.11"
 
-      - name: Install OpenAPI tooling
-        run: python -m pip install -r website/scripts/requirements-openapi.txt
+            - name: Install OpenAPI tooling
+              run: python -m pip install -r website/scripts/requirements-openapi.txt
 
-      - name: Assemble the static website and APIs
-        run: |
-          test "$(git -C upanishads rev-parse HEAD)" = "$(jq -r .commit website/upanishads-release.json)"
-          cmp dataset/openapi.yaml website/openapi/bhagavad-gita.yaml
-          python3 website/scripts/build_site.py dataset --upanishads upanishads --rigveda rigveda --yajurveda yajurveda --samaveda samaveda --atharvaveda atharvaveda
-          cp website/upanishads-release.json website/dist/assets/upanishads-release.json
+            - name: Assemble the static website and APIs
+              run: |
+                  test "$(git -C upanishads rev-parse HEAD)" = "$(jq -r .commit website/upanishads-release.json)"
+                  cmp dataset/openapi.yaml website/openapi/bhagavad-gita.yaml
+                  python3 website/scripts/build_site.py dataset --upanishads upanishads --rigveda rigveda --yajurveda yajurveda --samaveda samaveda --atharvaveda atharvaveda
+                  cp website/upanishads-release.json website/dist/assets/upanishads-release.json
 
-      - name: Validate OpenAPI responses
-        run: python website/scripts/validate_openapi.py website/dist
+            - name: Validate OpenAPI responses
+              run: python website/scripts/validate_openapi.py website/dist
 
-      - name: Verify published files
-        working-directory: website/dist
-        run: |
-          for file in index.html 404.html search.html data.json privacy-policy.html terms-and-conditions.html \
-                      assets/site.css assets/library.css assets/reader.js assets/playground.js assets/playground-index.json assets/images/riverside-school.webp \
-                      docs/bhagavad-gita/18/index.html docs/upanishads/katha/index.html docs/rigveda/10/191/index.html \
-                      docs/yajurveda/40/index.html docs/samaveda/uttararchika/651/index.html docs/atharvaveda/20/143/index.html \
-                      chapters/index.json chapter/1/index.json slok/index.html slok/1/1/index.json \
-                      bhagavad-gita/index.json bhagavad-gita/1/index.json bhagavad-gita/1/1/index.json \
-                      bhagavad-gita/18/index.json bhagavad-gita/18/78/index.json \
-                      upanishads/index.json upanishads/isha/index.json upanishads/isha/18/index.json \
-                      upanishads/kena/index.json upanishads/kena/1/index.json upanishads/kena/35/index.json \
-                      upanishads/katha/index.json upanishads/katha/1/index.json upanishads/katha/72/index.json \
-                      upanishads/katha/119/index.json upanishads/katha/120/index.json \
-                      docs/upanishads/prashna/index.html upanishads/prashna/index.json \
-                      upanishads/prashna/1/index.json upanishads/prashna/33/index.json upanishads/prashna/67/index.json \
-                      docs/upanishads/mundaka/index.html upanishads/mundaka/index.json \
-                      upanishads/mundaka/1/index.json upanishads/mundaka/39/index.json upanishads/mundaka/64/index.json \
-                      docs/upanishads/mandukya/index.html upanishads/mandukya/index.json \
-                      upanishads/mandukya/1/index.json upanishads/mandukya/12/index.json \
-                      docs/upanishads/taittiriya/index.html upanishads/taittiriya/index.json \
-                      upanishads/taittiriya/1/index.json upanishads/taittiriya/13/index.json \
-                      upanishads/taittiriya/22/index.json upanishads/taittiriya/31/index.json \
-                      docs/upanishads/aitareya/index.html upanishads/aitareya/index.json \
-                      upanishads/aitareya/1/index.json upanishads/aitareya/24/index.json upanishads/aitareya/33/index.json \
-                      docs/upanishads/chandogya/index.html upanishads/chandogya/index.json \
-                      upanishads/chandogya/1/index.json upanishads/chandogya/493/index.json upanishads/chandogya/631/index.json \
-                      rigveda/index.json rigveda/1/index.json rigveda/1/1/index.json \
-                      rigveda/1/1/1/index.json rigveda/10/191/4/index.json \
-                      yajurveda/index.json yajurveda/madhyandina/index.json yajurveda/madhyandina/1/index.json \
-                      yajurveda/madhyandina/1/1/index.json yajurveda/madhyandina/40/17/index.json \
-                      samaveda/index.json samaveda/kauthuma/index.json samaveda/kauthuma/purvarchika/index.json \
-                      samaveda/kauthuma/purvarchika/1/index.json samaveda/kauthuma/uttararchika/index.json \
-                      samaveda/kauthuma/uttararchika/651/index.json samaveda/kauthuma/uttararchika/1875/index.json \
-                      atharvaveda/index.json atharvaveda/shaunaka/index.json atharvaveda/shaunaka/1/index.json \
-                      atharvaveda/shaunaka/1/1/index.json atharvaveda/shaunaka/1/1/1/index.json \
-                      atharvaveda/shaunaka/20/143/9/index.json; do
-            test -s "$file"
-          done
-          cmp bhagavad-gita/index.json chapters/index.json
-          cmp bhagavad-gita/1/index.json chapter/1/index.json
-          cmp bhagavad-gita/1/1/index.json slok/1/1/index.json
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
+            - name: Verify published files
+              working-directory: website/dist
+              run: |
+                  for file in index.html 404.html search.html data.json privacy-policy.html terms-and-conditions.html \
+                              assets/site.css assets/library.css assets/reader.js assets/playground.js assets/playground-index.json assets/images/riverside-school.webp \
+                              docs/bhagavad-gita/18/index.html docs/upanishads/katha/index.html docs/rigveda/10/191/index.html \
+                              docs/yajurveda/40/index.html docs/samaveda/uttararchika/651/index.html docs/atharvaveda/20/143/index.html \
+                              chapters/index.json chapter/1/index.json slok/index.html slok/1/1/index.json \
+                              bhagavad-gita/index.json bhagavad-gita/1/index.json bhagavad-gita/1/1/index.json \
+                              bhagavad-gita/18/index.json bhagavad-gita/18/78/index.json \
+                              upanishads/index.json upanishads/isha/index.json upanishads/isha/18/index.json \
+                              upanishads/kena/index.json upanishads/kena/1/index.json upanishads/kena/35/index.json \
+                              upanishads/katha/index.json upanishads/katha/1/index.json upanishads/katha/72/index.json \
+                              upanishads/katha/119/index.json upanishads/katha/120/index.json \
+                              docs/upanishads/prashna/index.html upanishads/prashna/index.json \
+                              upanishads/prashna/1/index.json upanishads/prashna/33/index.json upanishads/prashna/67/index.json \
+                              docs/upanishads/mundaka/index.html upanishads/mundaka/index.json \
+                              upanishads/mundaka/1/index.json upanishads/mundaka/39/index.json upanishads/mundaka/64/index.json \
+                              docs/upanishads/mandukya/index.html upanishads/mandukya/index.json \
+                              upanishads/mandukya/1/index.json upanishads/mandukya/12/index.json \
+                              docs/upanishads/taittiriya/index.html upanishads/taittiriya/index.json \
+                              upanishads/taittiriya/1/index.json upanishads/taittiriya/13/index.json \
+                              upanishads/taittiriya/22/index.json upanishads/taittiriya/31/index.json \
+                              docs/upanishads/aitareya/index.html upanishads/aitareya/index.json \
+                              upanishads/aitareya/1/index.json upanishads/aitareya/24/index.json upanishads/aitareya/33/index.json \
+                              docs/upanishads/chandogya/index.html upanishads/chandogya/index.json \
+                              upanishads/chandogya/1/index.json upanishads/chandogya/493/index.json upanishads/chandogya/631/index.json \
+                              rigveda/index.json rigveda/1/index.json rigveda/1/1/index.json \
+                              rigveda/1/1/1/index.json rigveda/10/191/4/index.json \
+                              yajurveda/index.json yajurveda/madhyandina/index.json yajurveda/madhyandina/1/index.json \
+                              yajurveda/madhyandina/1/1/index.json yajurveda/madhyandina/40/17/index.json \
+                              samaveda/index.json samaveda/kauthuma/index.json samaveda/kauthuma/purvarchika/index.json \
+                              samaveda/kauthuma/purvarchika/1/index.json samaveda/kauthuma/uttararchika/index.json \
+                              samaveda/kauthuma/uttararchika/651/index.json samaveda/kauthuma/uttararchika/1875/index.json \
+                              atharvaveda/index.json atharvaveda/shaunaka/index.json atharvaveda/shaunaka/1/index.json \
+                              atharvaveda/shaunaka/1/1/index.json atharvaveda/shaunaka/1/1/1/index.json \
+                              atharvaveda/shaunaka/20/143/9/index.json; do
+                    test -s "$file"
+                  done
+                  cmp bhagavad-gita/index.json chapters/index.json
+                  cmp bhagavad-gita/1/index.json chapter/1/index.json
+                  cmp bhagavad-gita/1/1/index.json slok/1/1/index.json
+                  python3 - <<'PY'
+                  import json
+                  from pathlib import Path
 
-          works = json.loads(Path("upanishads/index.json").read_bytes())
-          choices = json.loads(Path("assets/playground-index.json").read_bytes())["upanishads"]["choices"]
-          assert list(choices["upanishads"].items()) == [(w["id"], w["title"]) for w in works]
-          assert len(works) == 108 and works[-1]["id"] == "muktika"
-          for work in works:
-              slug = work["id"]
-              assert Path(f"docs/upanishads/{slug}/index.html").is_file()
-              for n in (1, work["mantra_count"]):
-                  row = json.loads(Path(f"upanishads/{slug}/{n}/index.json").read_bytes())
-                  assert row["work"] == slug and row["number"] == n and row["text"].strip()
-              options = choices["upanishads/" + work["id"]]
-              assert (options["first"], options["last"]) == (1, work["mantra_count"])
-          assert choices["upanishads/taittiriya"]["unitLabel"] == "Anuvaka"
-          PY
-          if grep -rEl --include='index.json' '^[[:space:]]*"sources?"[[:space:]]*:' .; then
-            echo "Edition sources belong in the dataset READMEs."
-            exit 1
-          fi
+                  works = json.loads(Path("upanishads/index.json").read_bytes())
+                  choices = json.loads(Path("assets/playground-index.json").read_bytes())["upanishads"]["choices"]
+                  assert list(choices["upanishads"].items()) == [(w["id"], w["title"]) for w in works]
+                  assert len(works) == 108 and works[-1]["id"] == "muktika"
+                  for work in works:
+                      slug = work["id"]
+                      assert Path(f"docs/upanishads/{slug}/index.html").is_file()
+                      for n in (1, work["mantra_count"]):
+                          row = json.loads(Path(f"upanishads/{slug}/{n}/index.json").read_bytes())
+                          assert row["work"] == slug and row["number"] == n and row["text"].strip()
+                      options = choices["upanishads/" + work["id"]]
+                      assert (options["first"], options["last"]) == (1, work["mantra_count"])
+                  assert choices["upanishads/taittiriya"]["unitLabel"] == "Anuvaka"
+                  PY
+                  if grep -rEl --include='index.json' '^[[:space:]]*"sources?"[[:space:]]*:' .; then
+                    echo "Edition sources belong in the dataset READMEs."
+                    exit 1
+                  fi
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: website/dist
+            - name: Upload Pages artifact
+              uses: actions/upload-pages-artifact@v5
+              with:
+                  path: website/dist
 
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+    deploy:
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        needs: build
+        runs-on: ubuntu-latest
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v5
