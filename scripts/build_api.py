@@ -10,12 +10,12 @@ from dataset_tree import numbered_indexes, read_record
 
 
 def api_payload(data):
-    """Keep edition citations in the dataset and its README."""
+    """Remove metadata that belongs to the dataset checkout."""
     if isinstance(data, dict):
         return {
             key: api_payload(value)
             for key, value in data.items()
-            if key not in ("source", "sources", "revision_id")
+            if key not in ("source", "sources", "revision_id", "reference")
         }
     if isinstance(data, list):
         return [api_payload(item) for item in data]
